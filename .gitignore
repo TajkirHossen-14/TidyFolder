@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+# App data
+*.log
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+# Local screenshots
+docs/screenshots/*.png

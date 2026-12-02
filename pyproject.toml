@@ -1,0 +1,98 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tidyfolder"
+dynamic = ["version"]
+description = "A safe, fast desktop app that sorts the files in any folder into categorized subfolders."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "TidyFolder contributors" }]
+keywords = ["organizer", "files", "desktop", "pyside6", "windows"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: End Users/Desktop",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Desktop Environment :: File Managers",
+  "Topic :: Utilities",
+]
+dependencies = [
+  "PySide6>=6.9",
+  "watchdog>=6.0",
+  "send2trash>=1.8",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3",
+  "pytest-qt>=4.4",
+  "pytest-cov>=6.0",
+  "ruff>=0.9",
+  "mypy>=1.14",
+]
+
+[project.scripts]
+tidyfolder = "tidyfolder.cli:main"
+
+[project.gui-scripts]
+"tidyfolder-gui" = "tidyfolder.app:main"
+
+[project.urls]
+Homepage = "https://github.com/example/tidyfolder"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+tidyfolder = ["ui/i18n/*.qm", "ui/i18n/*.ts", "assets/*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "tidyfolder.__version__" }
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+extend-exclude = ["build", "dist", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "RET", "ARG"]
+ignore = ["E501", "B008", "SIM108", "RET504", "ARG002"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "ARG001", "ARG005"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+timeout = 0
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["tidyfolder"]
+omit = ["*/ui/i18n/*"]
+
+[tool.coverage.report]
+show_missing = true
+exclude_lines = ["pragma: no cover", "if TYPE_CHECKING:", "raise NotImplementedError", "if __name__ == .__main__.:"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src/tidyfolder/core"]
+ignore_missing_imports = true
+warn_unused_ignores = true
+check_untyped_defs = true
