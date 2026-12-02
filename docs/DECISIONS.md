@@ -81,3 +81,46 @@ File system events are debounced per folder with a configurable settle time (def
 ## 20. Packaging
 
 PyInstaller `onedir` (not `onefile`) keeps start-up fast and avoids unpacking to a temporary directory, which also keeps Windows Defender and cloud sync happier. The executable is windowed (no console), uses a generated multi-size `.ico`, and ships the MIT license and a README. SHA-256 hashes of the built artifacts are recorded in the release notes.
+
+## 21. Single instance through a local socket
+
+A second launch does not open a second window. `app.py` owns a `QLocalServer` named
+after `APP_ID`; a new process tries `QLocalSocket` first, sends `show`, and exits. The
+running window is restored and raised. The socket is strictly local (`QLocalServer`),
+not a network listener, so the offline promise holds. A stale socket file is cleaned up
+by the server on the next start.
+
+## 22. Settings save automatically; pages react to signals
+
+There is no Save button. The Settings page writes through the same atomic
+`save_settings()` used by the CLI after a 400 ms debounce, then emits `defaults_changed`,
+`rules_changed`, `language_changed(message)` or `theme_changed(mode)`. `MainWindow` applies
+the change immediately and restarts the watcher only when the watch signature actually
+changed. A failed autostart write shows a localized warning but keeps the rest of the
+settings, so a locked-down registry cannot break the page.
+
+## 23. Every long action is a cancellable QThread
+
+Scanning, executing, undo, duplicate hashing and duplicate actions each run in a
+`QThread` with a `threading.Event`. Cancellation is cooperative: the worker stops at the
+next file boundary and emits a `cancelled` signal, so the UI leaves the busy state even
+when the engine returns early. The window keeps a reference to each worker until its
+`finished` signal, then calls `deleteLater()`; nothing touches the file system on the GUI
+thread.
+
+## 24. Watch mode organizes the top level only
+
+Automatic runs always scan with `include_subfolders=False`. Otherwise the folder watcher
+would see files that TidyFolder itself just moved into `Images`, `PDFs`, and so on, and
+would re-organize its own destinations. A manual scan can still include subfolders. The
+watcher also collapses duplicate folders in its queue and runs one automatic job at a
+time, so a burst of downloads becomes one tidy pass.
+
+## 25. Duplicates keep one copy in place
+
+Duplicate groups are shown with a strategy (keep newest, oldest, or shortest path). The
+checkbox selection defaults to the copies, and **Select copies** re-applies the strategy
+after the user edits the tree. Removing duplicates only uses the Recycle Bin through
+`send2trash`; moving them targets a user-chosen folder and uses numbered names on
+collision. Neither path unlinks a file, so a mistaken cleanup is still recoverable from
+the Recycle Bin.

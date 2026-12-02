@@ -36,7 +36,7 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\tidyfolder gui
 ```
 
-A packaged build is produced with `python -m PyInstaller tidyfolder.spec` (see `docs/BUILD.md`).
+A packaged build is produced with `python -m PyInstaller tidyfolder.spec` (see [docs/BUILD.md](docs/BUILD.md)). The current build is a windowed `onedir` folder of about 117 MB; start it with `dist\TidyFolder\TidyFolder.exe`.
 
 ## Command line
 
@@ -66,12 +66,14 @@ tidyfolder gui
 
 ```powershell
 .\.venv\Scripts\python -m pytest
-.\.venv\Scripts\python -m pytest --cov=tidyfolder
-.\.venv\Scripts\ruff check src tests
-.\.venv\Scripts\python -m mypy
+.\.venv\Scripts\python -m pytest --cov=tidyfolder --cov-report=term
+.\.venv\Scripts\ruff check src tests scripts
+.\.venv\Scripts\mypy src\tidyfolder
+$env:QT_QPA_PLATFORM = "offscreen"
+.\.venv\Scripts\python scripts\smoke_ui.py
 ```
 
-UI smoke tests use `QT_QPA_PLATFORM=offscreen`.
+All UI tests run offscreen (`QT_QPA_PLATFORM=offscreen`), so no desktop session is required. The suite currently has 236 tests; core coverage is 91% and overall coverage is 79%. Coverage fails below 75%.
 
 Project layout:
 
@@ -83,7 +85,7 @@ src/tidyfolder/
   ui/                 PySide6 windows, pages, models and translations
   cli.py              headless command line
   app.py              GUI entry point
-docs/                 decisions, build notes and testing notes
+docs/                 decisions and build notes
 tests/                pytest suites (core, services, UI smoke)
 ```
 
