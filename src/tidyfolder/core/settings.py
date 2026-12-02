@@ -159,8 +159,8 @@ class Settings:
         settings.schema_version = _coerce_int(data.get("schema_version"), SCHEMA_VERSION, 1, SCHEMA_VERSION)
         settings.language = _coerce_choice(data.get("language"), "system", {"system", "en", "bn"})
         settings.theme = _coerce_choice(data.get("theme"), "system", {"system", "light", "dark"})
-        settings.mode = _coerce_choice(data.get("mode"), settings.mode.value, {item.value for item in OrganizeMode})
-        settings.mode = OrganizeMode(settings.mode)
+        mode_value = _coerce_choice(data.get("mode"), settings.mode.value, {item.value for item in OrganizeMode})
+        settings.mode = OrganizeMode(mode_value)
         policy = _coerce_choice(
             data.get("conflict_policy"), settings.conflict_policy.value, {item.value for item in ConflictPolicy}
         )

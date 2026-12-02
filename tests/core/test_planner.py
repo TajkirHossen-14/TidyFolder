@@ -5,7 +5,8 @@ from dataclasses import replace
 from datetime import datetime
 from pathlib import Path
 
-from tests.conftest import fixed_now, make_entry, make_file, make_options
+from tests.conftest import fixed_now, make_entry, make_options
+
 from tidyfolder.core.models import ConflictPolicy, FileEntry, ItemStatus, OrganizeMode, Rule
 from tidyfolder.core.planner import apply_row_destination, build_plan, mode_choices, select_all
 

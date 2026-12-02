@@ -3,7 +3,6 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from tests.conftest import make_file
 from tidyfolder.cli import EXIT_OK, EXIT_USAGE, human_size, main
 from tidyfolder.constants import DATA_DIR_ENV
 

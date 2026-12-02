@@ -4,8 +4,8 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 import pytest
+from tests.conftest import make_entry
 
-from tests.conftest import make_entry, make_file
 from tidyfolder.core.models import DateSource, FileEntry, OrganizeMode, Rule
 from tidyfolder.core.rules import (
     RuleError,

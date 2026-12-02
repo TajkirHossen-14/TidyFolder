@@ -4,10 +4,11 @@ import errno
 import threading
 from pathlib import Path
 
-from tests.conftest import fixed_now, make_entry, make_file, make_options
+from tests.conftest import fixed_now, make_entry, make_options
+
 from tidyfolder.core import executor as executor_module
 from tidyfolder.core.executor import ProgressThrottle, execute, friendly_os_error
-from tidyfolder.core.journal import JournalWriter, summarize_journal, read_records
+from tidyfolder.core.journal import JournalWriter, read_records, summarize_journal
 from tidyfolder.core.models import ItemStatus
 from tidyfolder.core.planner import build_plan
 

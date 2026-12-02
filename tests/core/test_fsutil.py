@@ -4,7 +4,6 @@ import hashlib
 import sys
 from pathlib import Path
 
-from tests.conftest import make_file
 from tidyfolder.core.fsutil import (
     attributes_of_stat,
     can_open_for_read,

@@ -4,7 +4,6 @@ import sys
 import types
 from pathlib import Path
 
-from tests.conftest import make_file
 from tidyfolder.core import duplicates as duplicates_module
 from tidyfolder.core.duplicates import (
     DuplicateGroup,

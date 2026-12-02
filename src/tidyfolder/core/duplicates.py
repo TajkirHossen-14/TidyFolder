@@ -197,7 +197,7 @@ def _mtime(path: Path) -> float:
         return 0.0
 
 
-def trash_files(paths: list[Path]) -> list[FailureInfo]:
+def trash_files(paths: list[Path], *, cancel_event: threading.Event | None = None) -> list[FailureInfo]:
     """Send files to the Recycle Bin. Never permanently deletes."""
     try:
         from send2trash import send2trash
@@ -205,6 +205,8 @@ def trash_files(paths: list[Path]) -> list[FailureInfo]:
         return [FailureInfo(path, "Recycle Bin support is not installed.", "send2trash missing") for path in paths]
     failures: list[FailureInfo] = []
     for path in paths:
+        if cancel_event is not None and cancel_event.is_set():
+            break
         try:
             send2trash(long_path(path))
         except OSError as exc:

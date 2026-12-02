@@ -71,8 +71,10 @@ def undo_run(
             if intent is not None:
                 try:
                     stat = dst.stat()
-                    if int(stat.st_size) != int(intent.get("size", stat.st_size)) or int(stat.st_mtime_ns) != int(
-                        intent.get("mtime_ns", stat.st_mtime_ns)
+                    expected_size = intent.get("size")
+                    expected_mtime = intent.get("mtime_ns")
+                    if (isinstance(expected_size, int) and int(stat.st_size) != expected_size) or (
+                        isinstance(expected_mtime, int) and int(stat.st_mtime_ns) != expected_mtime
                     ):
                         result.modified += 1
                 except (OSError, TypeError, ValueError):

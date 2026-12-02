@@ -8,8 +8,8 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+from tests.conftest import fixed_now, make_entry, make_options
 
-from tests.conftest import fixed_now, make_entry, make_file, make_options
 from tidyfolder.constants import DATA_DIR_ENV
 from tidyfolder.core import duplicates as duplicates_module
 from tidyfolder.core import executor as executor_module

@@ -76,12 +76,12 @@ def _free_destination(destination: Path, src_name: str) -> Path:
         candidate = folder / name
         if not candidate.exists():
             return candidate
-        taken = set()
+        taken: dict[str, Path] = {}
         if folder.is_dir():
             try:
                 taken = {entry.name.casefold(): Path(entry.path) for entry in os.scandir(folder)}
             except OSError:
-                taken = set()
+                taken = {}
         name = unique_name(name, set(taken))
     return folder / f"{src_name}.{int(time.time())}"
 
