@@ -79,7 +79,7 @@ Get-FileHash TidyFolder-1.0.0-win64.zip -Algorithm SHA256
 Record the SHA-256 values in the release notes. The verified 1.0.0 launcher hash was:
 
 ```text
-F0CCA97D866CE80B32908A428BFD007A57C991CB190E947D395A73A52A7759C8  TidyFolder.exe
+B5E55262A61BE35C45F136967C49F00486FC219A34A0D23CE4B73D80C57C7365  TidyFolder.exe
 ```
 
 Every rebuild changes the hash. Code signing is optional; if a certificate is
