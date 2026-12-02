@@ -114,4 +114,4 @@ $env:QT_QPA_PLATFORM = "offscreen"
 ```
 
 Targets: core coverage at least 90% (currently 91%), overall at least 75%
-(currently 80.5%). The coverage configuration fails the run below 75%.
+(currently 81.4%). The coverage configuration fails the run below 75%.

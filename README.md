@@ -73,7 +73,7 @@ $env:QT_QPA_PLATFORM = "offscreen"
 .\.venv\Scripts\python scripts\smoke_ui.py
 ```
 
-All UI tests run offscreen (`QT_QPA_PLATFORM=offscreen`), so no desktop session is required. The suite currently has 236 tests; core coverage is 91% and overall coverage is 80.5%. Coverage fails below 75%.
+All UI tests run offscreen (`QT_QPA_PLATFORM=offscreen`), so no desktop session is required. The suite currently has 242 tests; core coverage is 91% and overall coverage is 81.4%. Coverage fails below 75%.
 
 Project layout:
 
