@@ -1,0 +1,57 @@
+name: Pages
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "website/**"
+      - "tools/check_website.py"
+      - ".github/workflows/pages.yml"
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Fetch the site download
+        # Fail the deploy if the release named in release.json is missing
+        # or does not carry the ZIP, instead of publishing a dead link.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(python -c "import json; print(json.load(open('website/assets/data/release.json'))['version'])")"
+          mkdir -p website/downloads
+          gh release download "v${version}" \
+            --pattern "TidyFolder-windows-x64.zip*" \
+            --dir website/downloads
+      - name: Check the static site
+        run: python tools/check_website.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: website
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -6,6 +6,9 @@ __pycache__/
 build/
 dist/
 release/
+# Local copy of the release archive, fetched from the release by the Pages workflow
+website/downloads/*.zip
+website/downloads/*.sha256
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/

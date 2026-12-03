@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="bn" data-label-dark="ডার্ক থিম চালু করুন" data-label-light="লাইট থিম চালু করুন">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TidyFolder – উইন্ডোজের জন্য শান্ত, অফলাইন ফাইল সংগঠক</title>
+  <meta name="description" content="TidyFolder একটি ফোল্ডারের ফাইল পরিষ্কার ক্যাটাগরিতে সাজায় – প্রথমে প্রিভিউ, কোনো ফাইল ওভাররাইট হয় না, আর এক ক্লিকে ফিরিয়ে আনা যায়। উইন্ডোজ ১০ ও ১১-এর জন্য ফ্রি ও ওপেন সোর্স, সম্পূর্ণ অফলাইন।">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tajkirhossen-14.github.io/TidyFolder/bn/">
+  <link rel="alternate" hreflang="en" href="https://tajkirhossen-14.github.io/TidyFolder/">
+  <link rel="alternate" hreflang="bn" href="https://tajkirhossen-14.github.io/TidyFolder/bn/">
+  <link rel="alternate" hreflang="x-default" href="https://tajkirhossen-14.github.io/TidyFolder/">
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TidyFolder">
+  <meta property="og:title" content="TidyFolder – সব ফাইলের জন্য শান্ত এক ঘর">
+  <meta property="og:description" content="প্রতিটি সরানোর আগে প্রিভিউ। কোনো অ্যাকাউন্ট, ক্লাউড বা টেলিমেট্রি নেই। উইন্ডোজের জন্য ফ্রি ও ওপেন সোর্স।">
+  <meta property="og:url" content="https://tajkirhossen-14.github.io/TidyFolder/bn/">
+  <meta property="og:image" content="https://tajkirhossen-14.github.io/TidyFolder/assets/screenshots/organize-light.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="873">
+  <meta property="og:image:alt" content="TidyFolder-এর অর্গানাইজ পেজে ফাইল ও তাদের গন্তব্যের প্রিভিউ।">
+  <meta property="og:locale" content="bn_BD">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TidyFolder – সব ফাইলের জন্য শান্ত এক ঘর">
+  <meta name="twitter:description" content="প্রিভিউ-প্রথম, অফলাইন ফাইল সংগঠক – এক ক্লিকে আনডু সহ।">
+  <meta name="twitter:image" content="https://tajkirhossen-14.github.io/TidyFolder/assets/screenshots/organize-light.png">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/icon.png">
+  <link rel="manifest" href="../assets/site.webmanifest">
+  <link rel="preload" href="../assets/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/hind-siliguri-bengali-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/hind-siliguri-bengali-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TidyFolder",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows 10, Windows 11",
+    "softwareVersion": "1.0.0",
+    "description": "A preview-first, offline file organizer for Windows with journals, undo, watch folders and duplicate detection.",
+    "url": "https://tajkirhossen-14.github.io/TidyFolder/bn/",
+    "downloadUrl": "https://tajkirhossen-14.github.io/TidyFolder/downloads/TidyFolder-windows-x64.zip",
+    "codeRepository": "https://github.com/TajkirHossen-14/TidyFolder",
+    "license": "https://github.com/TajkirHossen-14/TidyFolder/blob/main/LICENSE",
+    "screenshot": "https://tajkirhossen-14.github.io/TidyFolder/assets/screenshots/organize-light.png",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">মূল কনটেন্টে যান</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="TidyFolder হোম">
+        <img src="../assets/img/icon.png" width="34" height="34" alt="">
+        <span>TidyFolder</span>
+      </a>
+      <nav class="site-nav" aria-label="প্রধান">
+        <a href="#how">কীভাবে কাজ করে</a>
+        <a href="#features">বৈশিষ্ট্য</a>
+        <a href="#screenshots">স্ক্রিনশট</a>
+        <a href="#faq">প্রশ্নোত্তর</a>
+      </nav>
+      <div class="header-actions">
+        <details class="lang-menu" data-lang-menu>
+<summary class="icon-button" aria-label="ভাষা বদলান" title="ভাষা বদলান">
+<svg class="lang-menu__globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><ellipse cx="12" cy="12" rx="4.2" ry="9"/></svg>
+<span class="visually-hidden">ভাষা বদলান</span>
+</summary>
+<div class="lang-menu__panel" role="group" aria-label="ভাষা">
+<a class="lang-menu__option" href="../index.html" hreflang="en" lang="en">
+<span class="lang-menu__check" aria-hidden="true"></span>
+<span class="lang-menu__name">English</span>
+<span class="lang-menu__code" aria-hidden="true">EN</span>
+</a>
+<span class="lang-menu__option is-current" lang="bn" aria-current="page">
+<svg class="lang-menu__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg>
+<span class="lang-menu__name">বাংলা</span>
+<span class="lang-menu__code" aria-hidden="true">BN</span>
+</span>
+</div>
+</details>
+        <button class="icon-button" type="button" data-theme-toggle hidden aria-pressed="false">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.7" fill="currentColor" fill-opacity=".14"/><path d="M12 2.6v2M12 19.4v2M2.6 12h2M19.4 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.4 14.1A8.5 8.5 0 1 1 9.9 3.6 6.7 6.7 0 0 0 20.4 14.1Z" fill="currentColor" fill-opacity=".14"/></svg>
+          <span class="visually-hidden">ডার্ক মোড বদলান</span>
+        </button>
+        <details class="nav-drawer" data-nav-drawer>
+          <summary>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <span class="visually-hidden">মেনু</span>
+          </summary>
+          <nav class="nav-drawer__panel" aria-label="মোবাইল নেভিগেশন">
+<a href="#how"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m10 8 5 4-5 4z"/></svg><span>কীভাবে কাজ করে</span></a>
+<a href="#features"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg><span>বৈশিষ্ট্য</span></a>
+<a href="#screenshots"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg><span>স্ক্রিনশট</span></a>
+<a href="#faq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 4 2c-.8.6-1.6 1.1-1.6 2.3"/><path d="M12 17h.01"/></svg><span>প্রশ্নোত্তর</span></a>
+<div class="nav-drawer__tools">
+<details class="lang-menu" data-lang-menu>
+<summary class="icon-button" aria-label="ভাষা বদলান" title="ভাষা বদলান">
+<svg class="lang-menu__globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><ellipse cx="12" cy="12" rx="4.2" ry="9"/></svg>
+<span class="visually-hidden">ভাষা বদলান</span>
+</summary>
+<div class="lang-menu__panel" role="group" aria-label="ভাষা">
+<a class="lang-menu__option" href="../index.html" hreflang="en" lang="en">
+<span class="lang-menu__check" aria-hidden="true"></span>
+<span class="lang-menu__name">English</span>
+<span class="lang-menu__code" aria-hidden="true">EN</span>
+</a>
+<span class="lang-menu__option is-current" lang="bn" aria-current="page">
+<svg class="lang-menu__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg>
+<span class="lang-menu__name">বাংলা</span>
+<span class="lang-menu__code" aria-hidden="true">BN</span>
+</span>
+</div>
+</details>
+<button class="icon-button" type="button" data-theme-toggle hidden aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.7" fill="currentColor" fill-opacity=".14"/><path d="M12 2.6v2M12 19.4v2M2.6 12h2M19.4 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.4 14.1A8.5 8.5 0 1 1 9.9 3.6 6.7 6.7 0 0 0 20.4 14.1Z" fill="currentColor" fill-opacity=".14"/></svg><span class="visually-hidden">ডার্ক মোড বদলান</span></button>
+</div>
+<a class="btn" href="../download/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg> উইন্ডোজের জন্য ডাউনলোড</a>
+</nav>
+        </details>
+        <a class="btn header-cta" href="../download/index.html">ডাউনলোড</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <p class="pill pill--accent"><span class="dot" aria-hidden="true"></span> ফ্রি ও ওপেন সোর্স</p>
+          <h1>সব ফাইলের জন্য <em>শান্ত এক ঘর।</em></h1>
+          <p class="lede">TidyFolder একটি ফোল্ডারের ফাইল পরিষ্কার ক্যাটাগরিতে সাজায় – আর প্রতিটি পরিবর্তন আগে দেখায়। কোনো অ্যাকাউন্ট নেই, ক্লাউড নেই, অপ্রত্যাশিত কিছু নেই।</p>
+          <div class="btn-row">
+            <a class="btn btn--lg" href="../download/index.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+              উইন্ডোজের জন্য ডাউনলোড
+            </a>
+            <a class="btn btn--lg btn--ghost" href="#how">
+              কীভাবে কাজ করে
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+          </div>
+          <p class="hero__note">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg> আগে প্রিভিউ</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg> ১০০% অফলাইন</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg> এক ক্লিকে আনডু</span>
+          </p>
+        </div>
+        <div class="hero__visual">
+          <div class="float-chip float-chip--top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg> এখনো কিছুই সরেনি</div>
+          <figure class="shot">
+            <img src="../assets/screenshots/organize-light.webp" width="1600" height="873" alt="TidyFolder-এর অর্গানাইজ পেজ: ডাউনলোড ফোল্ডারের ১০টি ফাইল, ক্যাটাগরি, আকার, তারিখ ও গন্তব্যসহ প্রিভিউ টেবিল।" fetchpriority="high">
+            <figcaption class="shot__caption"><strong>আসল অ্যাপ উইন্ডো</strong><span>অর্গানাইজ প্রিভিউ · ১৬০০ × ৮৭৩</span></figcaption>
+          </figure>
+          <div class="float-chip float-chip--bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9h10a5 5 0 0 1 0 10h-4"/><path d="m8 5-4 4 4 4"/></svg> আনডু সবসময় প্রস্তুত</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-label="এক নজরে">
+      <div class="container">
+        <div class="proof">
+          <div class="proof__item"><span class="proof__value">প্রিভিউ আগে</span><span class="proof__label">সরানোর আগে প্রতিটি গন্তব্য দেখুন</span></div>
+          <div class="proof__item"><span class="proof__value">০ নেটওয়ার্ক কল</span><span class="proof__label">সাজানো কখনো আপনার পিসি ছাড়ে না</span></div>
+          <div class="proof__item"><span class="proof__value">এক ক্লিকে আনডু</span><span class="proof__label">হিস্ট্রি থেকে পুরো রান ফিরিয়ে আনুন</span></div>
+          <div class="proof__item"><span class="proof__value">ইংরেজি + বাংলা</span><span class="proof__label">পুরো ইন্টারফেস, দুই ভাষায়</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="safety">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">ডিফল্টেই নিরাপদ</p>
+          <h2>আপনি না বললে কিছুই সরবে না।</h2>
+          <p>বেশিরভাগ সংগঠক অন্ধ বিশ্বাস চায়। TidyFolder নিজের কাজ দেখায়: পরিকল্পনা, গন্তব্য, কোন ফাইল বাদ যাবে – আর মন বদলালে ফেরার পথ।</p>
+        </div>
+        <div class="grid grid--3">
+          <article class="card">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg></span>
+            <h3>পড়া যায় এমন পরিকল্পনা</h3>
+            <p>ফোল্ডার স্ক্যান করে ক্যাটাগরি ও গন্তব্যসহ প্রতিটি ফাইল দেখুন। যেটা চান না তা বাদ দিন; সিদ্ধান্তের আগে কিছুই ছোঁয়া হয় না।</p>
+          </article>
+          <article class="card">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v6c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <h3>বিশ্বাসযোগ্য জার্নাল</h3>
+            <p>প্রতিটি সরানোর আগে স্থানীয় JSON-Lines জার্নালে লেখা হয়। অ্যাপ বা পিসি মাঝপথে বন্ধ হলেও পরের বার রানটি পুনরুদ্ধার করা যায়।</p>
+          </article>
+          <article class="card">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9h10a5 5 0 0 1 0 10h-4"/><path d="m8 5-4 4 4 4"/></svg></span>
+            <h3>ফেরার পথ</h3>
+            <p>আনডু পুরো রানটি আগের জায়গায় ফিরিয়ে দেয়। নামের দ্বন্দ্বে নম্বর বা “restored” যোগ হয় – ওভাররাইট কখনো নয়।</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="how">
+      <div class="container steps">
+        <div>
+          <p class="eyebrow">যেভাবে কাজ করে</p>
+          <h2>তিন ধাপ, কোনো চমক নেই।</h2>
+          <p class="lede">একবার সেট করুন, তারপর ফোল্ডার এলোমেলো হলেই সাজিয়ে নিন। বাকি সময় অ্যাপ পথেই থাকে না।</p>
+          <ol class="step-list">
+            <li class="step">
+              <span class="step__num" aria-hidden="true">১</span>
+              <div><h3>ফোল্ডার বাছুন</h3><p>লেআউট বেছে নিন, চাইলে সাবফোল্ডার ধরুন, তারপর স্ক্যান করুন। নাম, ধরন, আকার ও তারিখ – সব স্থানীয়ভাবে পড়া হয়।</p></div>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">২</span>
+              <div><h3>পরিকল্পনা দেখুন</h3><p>গন্তব্য যাচাই করুন, যে ফাইল এখনো বদলাচ্ছে সেগুলো বাদ দিন, দরকারে অন্য ক্যাটাগরিতে নিন।</p></div>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">৩</span>
+              <div><h3>সাজান – তারপর নিশ্চিন্ত</h3><p>রান নিশ্চিত করুন। প্রতিটি সরানো জার্নালে থাকে, আর হিস্ট্রি থেকে এক ক্লিকে ফিরিয়ে আনা যায়।</p></div>
+            </li>
+          </ol>
+        </div>
+        <figure class="shot">
+          <img src="../assets/screenshots/duplicates.webp" width="1600" height="873" alt="TidyFolder-এর ডুপ্লিকেট ফাইল পেজে ফটো ও ইনভয়েসের তিনটি দল এবং রাখার জন্য নির্বাচিত ফাইল।" loading="lazy">
+          <figcaption class="shot__caption"><strong>ডুপ্লিকেট ফাইন্ডার</strong><span>হুবহু একই ফাইল · নতুনটি রাখুন</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">ছোট অ্যাপ, ভেবেচিন্তে বানানো</p>
+          <h2>বাড়তি ঝামেলা ছাড়াই যথেষ্ট নিয়ন্ত্রণ।</h2>
+          <p>ফোল্ডার গোছানোর ছয়টি উপায় – সবই ঐচ্ছিক, কোনোটির জন্যই অ্যাকাউন্ট লাগে না।</p>
+        </div>
+        <div class="grid grid--3">
+          <article class="card card--soft">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
+            <h3>আপনার মতো লেআউট</h3>
+            <p>ধরন, তারিখ (<code>২০২৬/০৭</code>), ধরন তারপর তারিখ, বা এক্সটেনশন অনুযায়ী সাজান। প্রতিটি রানের জন্য বেছে নিন।</p>
+          </article>
+          <article class="card card--soft">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4.2l2 2.3h6.8A2.5 2.5 0 0 1 21 9.8v7.7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg></span>
+            <h3>দরকারে নিয়ম</h3>
+            <p>প্রথম মিলটিই প্রযোজ্য। এক্সটেনশন, নামের প্যাটার্ন, আকার বা বয়স দিয়ে ফিল্টার করুন; গন্তব্যে <code>{year}</code>, <code>{month}</code>, <code>{ext}</code> ও <code>{category}</code> ব্যবহার করুন।</p>
+          </article>
+          <article class="card card--soft">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg></span>
+            <h3>ফোল্ডার নজরে রাখুন</h3>
+            <p>ডাউনলোড শেষ হয়ে স্থির হলে ফোল্ডার নিজেই সাজবে। নির্দিষ্ট বিরতি ও ডুপ্লিকেট-রান সুরক্ষা এটিকে শান্ত রাখে।</p>
+          </article>
+          <article class="card card--soft">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></svg></span>
+            <h3>সত্যিকারের ডুপ্লিকেট</h3>
+            <p>আগে আকার, তারপর ৬৪ কিবি প্রিফিক্স, শেষে পূর্ণ SHA-256। কপিগুলো রিসাইকেল বিনে বা আপনার বেছে নেওয়া ফোল্ডারে যায় – কখনো স্থায়ীভাবে মুছে যায় না।</p>
+          </article>
+          <article class="card card--soft">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"/></svg></span>
+            <h3>ইংরেজি ও বাংলা</h3>
+            <p>শুধু সেটিংস নয়, পুরো ইন্টারফেস অনূদিত। সিস্টেমের ভাষা অনুসরণ করুন বা নিজের পছন্দে রাখুন।</p>
+          </article>
+          <article class="card card--soft">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v6c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <h3>চাইলে পোর্টেবল</h3>
+            <p>এক্সিকিউটেবলের পাশে <code>portable.flag</code> রাখলে সেটিংস ও জার্নাল পাশের ফোল্ডারেই থাকে। নয়তো <code>%LOCALAPPDATA%</code>।</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-labelledby="dark-title-bn">
+      <div class="container">
+        <div class="dark-band">
+          <div class="dark-band__inner">
+            <div>
+              <p class="eyebrow">লাইট বা ডার্ক</p>
+              <h2 id="dark-title-bn">আপনার চোখকে সম্মান করে এমন ডার্ক থিম।</h2>
+              <p>একই শান্ত লেআউট, রাতের গোছানোর জন্য মানানো। সেটিংস থেকে বদলান, বা এই পেজের থিম বোতাম ব্যবহার করুন – অ্যাপ মনে রাখে।</p>
+              <div class="btn-row mt-3">
+                <a class="btn btn--ghost" href="../assets/screenshots/organize-dark.png">ডার্ক স্ক্রিনশট দেখুন<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+              </div>
+            </div>
+            <figure class="shot">
+              <img src="../assets/screenshots/organize-dark.webp" width="1600" height="873" alt="ডার্ক মোডে TidyFolder-এর অর্গানাইজ প্রিভিউ টেবিল, নেভি-ব্লু অ্যাকসেন্টসহ।" loading="lazy">
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">আসল অ্যাপ</p>
+          <h2>কোনো মকআপ নয়। এটাই আপনি পাবেন।</h2>
+          <p>এই পেজের প্রতিটি ছবি প্যাকেজড উইন্ডোজ বিল্ড থেকে, একটি ডেমো ফোল্ডার দিয়ে তোলা। ক্যাপশনে দেখা অবস্থাটি বর্ণনা করা আছে।</p>
+        </div>
+        <div class="gallery">
+          <figure>
+            <div class="shot"><img src="../assets/screenshots/organize-light.webp" width="1600" height="873" alt="দশটি ফাইল, ক্যাটাগরি, আকার, তারিখ, গন্তব্য ও রেডি অবস্থাসহ অর্গানাইজ প্রিভিউ টেবিল।" loading="lazy"></div>
+            <figcaption><strong>অর্গানাইজ</strong>প্রিভিউ দেখে যেকোনো সারি বাদ দিন, তারপর সাজান।</figcaption>
+          </figure>
+          <figure>
+            <div class="shot"><img src="../assets/screenshots/watch.webp" width="1600" height="873" alt="ডাউনলোড, ডেস্কটপ ও ভিডিওসহ ওয়াচ ফোল্ডার পেজ – লেআউট, সক্রিয়তা ও সাবফোল্ডার সেটিংসসহ।" loading="lazy"></div>
+            <figcaption><strong>ওয়াচ ফোল্ডার</strong>নতুন ডাউনলোড স্থির হওয়ার পর সাজিয়ে নিন।</figcaption>
+          </figure>
+          <figure>
+            <div class="shot"><img src="../assets/screenshots/history.webp" width="1600" height="873" alt="হিস্ট্রি পেজে তিনটি সম্পন্ন রান এবং সরানো, বাদ পড়া ও ব্যর্থ সংখ্যাসহ বিস্তারিত প্যানেল।" loading="lazy"></div>
+            <figcaption><strong>হিস্ট্রি</strong>প্রতিটি রান তালিকায় থাকে ও ফিরিয়ে আনা যায়।</figcaption>
+          </figure>
+          <figure>
+            <div class="shot"><img src="../assets/screenshots/settings.webp" width="1600" height="873" alt="ভাষা, থিম, ডিফল্ট লেআউট ও ফোল্ডার অপশনসহ সেটিংস পেজ।" loading="lazy"></div>
+            <figcaption><strong>সেটিংস</strong>ভাষা, থিম ও ডিফল্ট – স্বয়ংক্রিয়ভাবে সংরক্ষিত।</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="download">
+      <div class="container">
+        <div class="download-band">
+          <div>
+            <p class="eyebrow">প্রস্তুত হলে</p>
+            <h2>এক মিনিটে ফোল্ডার গোছানো।</h2>
+            <p>উইন্ডোজ বিল্ড ডাউনলোড করুন, ZIP খুলুন, <code>TidyFolder.exe</code> চালান। ইনস্টলার নেই, অ্যাকাউন্ট নেই, পটভূমিতে কোনো সার্ভিস নেই।</p>
+            <div class="download-meta">
+              <span class="pill">v1.0.0</span>
+              <span class="pill">উইন্ডোজ ১০ / ১১</span>
+              <span class="pill">৬৪-বিট</span>
+              <span class="pill">~১২০ এমবি খোলার পর</span>
+              <span class="pill">আনসাইনড বিল্ড</span>
+            </div>
+          </div>
+          <div class="download-actions">
+            <a class="btn btn--lg" href="../download/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg> TidyFolder ডাউনলোড করুন</a>
+            <a class="btn btn--ghost" href="../download/index.html#verify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v6c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg> SHA-256 যাচাই করুন</a>
+            <p class="note">বিল্ডটিতে এখনো কোড সাইন নেই। Windows SmartScreen “Unknown publisher” দেখাতে পারে – চালানোর আগে হ্যাশ মিলিয়ে নিন।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="faq">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <p class="eyebrow eyebrow--bookend">প্রশ্নের উত্তর</p>
+          <h2>সৎ ছোট ছাপ।</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>TidyFolder কি সত্যিই অফলাইন?</summary>
+<div class="faq__body">
+<p>হ্যাঁ। অ্যাপটি কোনো নেটওয়ার্ক অনুরোধ করে না, কোনো অ্যাকাউন্ট নেই এবং কোনো টেলিমেট্রি সংগ্রহ করে না। সাজানো, ডুপ্লিকেট হ্যাশিং ও আনডু – সব আপনার মেশিনেই চলে। এই ওয়েবসাইটটিও স্ট্যাটিক।</p>
+</div>
+          </details>
+          <details>
+            <summary>ফাইল কি কখনো মুছে ফেলে?</summary>
+<div class="faq__body">
+<p>কোনো ফাইল স্থায়ীভাবে মুছে যায় না। অর্গানাইজ শুধু ফাইল সরায়। ডুপ্লিকেট পরিষ্কারে কপি রিসাইকেল বিনে বা আপনার বেছে নেওয়া ফোল্ডারে যায়। TidyFolder নিজে তৈরি করা ও খালি থাকা ফোল্ডারই কেবল সরানো হয়।</p>
+</div>
+          </details>
+          <details>
+            <summary>মাঝপথে অ্যাপ বন্ধ হলে কী হয়?</summary>
+<div class="faq__body">
+<p>প্রতিটি সরানোর আগে উদ্দেশ্য শুধু-সংযোজনযোগ্য জার্নালে লেখা হয়। পরের বার চালু হলে বাধাপ্রাপ্ত রান পুনরুদ্ধার করা যায়; হিস্ট্রিতে সম্পন্ন ও বাধাপ্রাপ্ত সব রান দেখা যায়, যাতে আনডু করতে পারেন।</p>
+</div>
+          </details>
+          <details>
+            <summary>Windows বিল্ড কি সাইন করা?</summary>
+<div class="faq__body">
+<p>এখনো নয়। ১.০.০ বিল্ডটি আনসাইনড, তাই SmartScreen অজানা প্রকাশক নিয়ে সতর্ক করতে পারে। ZIP ও <code>TidyFolder.exe</code>-এর SHA-256 প্রকাশ করা হয় – চালানোর আগে মিলিয়ে নিন। হ্যাশ না মিললে সতর্কবার্তা এড়িয়ে যাবেন না।</p>
+</div>
+          </details>
+          <details>
+            <summary>কোন সিস্টেমে চলবে?</summary>
+<div class="faq__body">
+<p>প্যাকেজড বিল্ড উইন্ডোজ ১০ ও ১১ (৬৪-বিট)-এর জন্য। পাইথন সোর্স Python 3.11+ এ চলে এবং ক্রস-প্ল্যাটফর্ম হতে ডিজাইন করা, তবে পরীক্ষিত ডেস্কটপ টার্গেট উইন্ডোজ।</p>
+</div>
+          </details>
+          <details>
+            <summary>কমান্ড লাইন থেকে ব্যবহার করা যায়?</summary>
+<div class="faq__body">
+<p>হ্যাঁ। পাইথন ইনস্টলেশনে <code>tidyfolder organize &lt;folder&gt; --dry-run</code>, <code>--json</code>, <code>history</code> ও <code>undo --last</code> আছে। এক্সিট কোড রিপোজিটরির README-তে।</p>
+</div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html"><img src="../assets/img/icon.png" width="34" height="34" alt=""><span>TidyFolder</span></a>
+          <p>উইন্ডোজের জন্য প্রিভিউ-প্রথম ফাইল সংগঠক। ফ্রি ও ওপেন সোর্স, কোনো ক্লাউড নেই।</p>
+        </div>
+        <div class="footer-col">
+          <h2>পণ্য</h2>
+          <ul>
+            <li><a href="#how">কীভাবে কাজ করে</a></li>
+            <li><a href="#features">বৈশিষ্ট্য</a></li>
+            <li><a href="#screenshots">স্ক্রিনশট</a></li>
+            <li><a href="../download/index.html">ডাউনলোড</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>প্রকল্প</h2>
+          <ul>
+            <li><a href="https://github.com/TajkirHossen-14/TidyFolder" rel="noopener">উৎস কোড</a></li>
+            <li><a href="https://github.com/TajkirHossen-14/TidyFolder/blob/main/docs/BUILD.md" rel="noopener">বিল্ড গাইড</a></li>
+            <li><a href="https://github.com/TajkirHossen-14/TidyFolder/blob/main/docs/DECISIONS.md" rel="noopener">ডিজাইন সিদ্ধান্ত</a></li>
+            <li><a href="https://github.com/TajkirHossen-14/TidyFolder/blob/main/LICENSE" rel="noopener">লাইসেন্স</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>ভাষা</h2>
+          <ul>
+            <li><a href="../index.html" hreflang="en">English</a></li>
+            <li><a href="index.html" hreflang="bn" lang="bn">বাংলা</a></li>
+            <li><a href="../download/index.html#verify">ডাউনলোড যাচাই</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span data-year>২০২৬</span> TidyFolder · ওপেন সোর্স</p>
+        <p>কোনো কুকি নেই। কোনো অ্যানালিটিক্স নেই। কোনো তৃতীয় পক্ষের অনুরোধ নেই।</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

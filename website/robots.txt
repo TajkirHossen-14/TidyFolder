@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tajkirhossen-14.github.io/TidyFolder/sitemap.xml

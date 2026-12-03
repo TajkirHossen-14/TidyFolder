@@ -1,0 +1,23 @@
+{
+  "product": "TidyFolder",
+  "version": "1.0.0",
+  "released": "2026-12-02",
+  "notes": "First release: preview-first organizing, one-click undo, watch folders, duplicate finder, English and Bangla interface.",
+  "notes_url": null,
+  "assets": [
+    {
+      "platform": "windows-x64",
+      "os": "Windows",
+      "arch": "x64",
+      "label": "Windows 10/11 (64-bit)",
+      "file": "TidyFolder-windows-x64.zip",
+      "sha256": "F4878309725D5241C1B0E73F8A1CF9BA90A06EAC2FCD019911E01257E32A7966",
+      "sha256_file": "TidyFolder-windows-x64.zip.sha256",
+      "exe_sha256": "B5E55262A61BE35C45F136967C49F00486FC219A34A0D23CE4B73D80C57C7365",
+      "size_bytes": 48773132,
+      "signed": false,
+      "requirements": "Windows 10 or Windows 11, 64-bit; about 120 MB of free disk space.",
+      "start": "TidyFolder.exe"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "TidyFolder",
+  "short_name": "TidyFolder",
+  "description": "A preview-first, offline file organizer for Windows.",
+  "start_url": "../index.html",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#1e3a8a",
+  "lang": "en",
+  "icons": [
+    { "src": "img/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
