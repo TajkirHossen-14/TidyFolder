@@ -19,13 +19,15 @@ Preview-first file organizing for Windows. Nothing moves until you say so.</p>
 <p align="center">
   <a href="#install">Download</a> ·
   <a href="https://tajkirhossen-14.github.io/TidyFolder/">Website</a> ·
-  <a href="#command-line">Command line</a> ·
+  <a href="#command-line">Command Line</a> ·
   <a href="https://github.com/TajkirHossen-14/TidyFolder/issues">Issues</a>
 </p>
 
 <img src="website/assets/screenshots/organize-light.webp" alt="The TidyFolder Organize page showing a preview of files, categories and destinations before any file is moved." width="100%">
 
 <p align="center"><em>The real Organize page – every destination visible before a single move.</em></p>
+
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=1e3a8a&height=2&section=header"/>
 
 ## 📑 Table of Contents
 
@@ -41,24 +43,30 @@ Preview-first file organizing for Windows. Nothing moves until you say so.</p>
 - [🫱🏻‍🫲🏼 Contributing](#-contributing)
 - [📄 License](#-license)
 
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=1e3a8a&height=2&section=header"/>
+
 ## 🗃️ Why TidyFolder
 
 Most organizers ask you to trust a black box. TidyFolder shows its work:
 
-- **What will move.** Every file and its destination appear in a preview table.
-- **Where it will go.** Images, documents, archives, code, installers and more go to clear category folders.
-- **What will be skipped.** Unstable, excluded or conflicting files are called out before the run.
-- **How to put it all back.** Every run is journaled and can be undone with one click.
+- **What will move :** Every file and its destination appear in a preview table.
+- **Where it will go :** Images, documents, archives, code, installers and more go to clear category folders.
+- **What will be skipped :** Unstable, excluded or conflicting files are called out before the run.
+- **How to put it all back :** Every run is journaled and can be undone with one click.
 
 The app runs completely offline, collects no telemetry, and never permanently deletes your files.
 
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=1e3a8a&height=2&section=header"/>
+
 ## ⚙️ How It Works
 
-1. **Choose a folder.** Pick a layout and include subfolders if you want them.
-2. **Review the plan.** Deselect files, change categories, or try another layout.
-3. **Confirm once.** TidyFolder moves the selected files and records the run in History.
+1. **Choose a folder :** Pick a layout and include subfolders if you want them.
+2. **Review the plan :** Deselect files, change categories, or try another layout.
+3. **Confirm once :** TidyFolder moves the selected files and records the run in History.
 
 Need a second opinion later? Open **History**, select the run, and press undo. Name conflicts are restored beside the newer file with a `(restored)` suffix – never overwritten.
+
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=1e3a8a&height=2&section=header"/>
 
 ## 🛡️ Safety, by Design
 
@@ -73,18 +81,22 @@ Need a second opinion later? Open **History**, select the run, and press undo. N
 
 System folders, drive roots, the user-profile root, the app folder and TidyFolder’s data folder are refused. Project folders, cloud-synced folders, network drives and very large folders ask for explicit confirmation.
 
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=1e3a8a&height=2&section=header"/>
+
 ## ✨ Features
 
-- **Preview-first organizing** – inspect every destination, deselect rows or send a file to another category.
+- **Preview-first organizing** – Inspect every destination, deselect rows or send a file to another category.
 - **Smart categories** – Images, Videos, Audio, PDFs, Documents, Spreadsheets, Presentations, Archives, Installers & Apps, Disk Images, Code & Data, Design, 3D & CAD, Ebooks and Fonts. Unknown files go to `Others`.
-- **Flexible layouts** – group by type, date (`2026/07`), type then date, or extension.
-- **Rules editor** – first match wins. Filter by extension, filename pattern, size and age; build destinations with `{year}`, `{month}`, `{ext}` and `{category}`.
-- **Watch folders** – tidy a folder after downloads settle, with a configurable delay and duplicate-run protection.
-- **Duplicate finder** – byte-identical detection using size, a 64 KiB prefix, then full SHA-256.
-- **History and undo** – browse completed, interrupted and undone runs in one place.
-- **Plain English UI** – every label, message and confirmation reads the same way.
-- **Light and dark** – a calm layout in both themes, with a system-aware default.
-- **Portable mode** – add `portable.flag` beside the executable to keep data in `tidyfolder-data`.
+- **Flexible layouts** – Group by type, date (`2026/07`), type then date, or extension.
+- **Rules editor** – First match wins. Filter by extension, filename pattern, size and age; build destinations with `{year}`, `{month}`, `{ext}` and `{category}`.
+- **Watch folders** – Tidy a folder after downloads settle, with a configurable delay and duplicate-run protection.
+- **Duplicate finder** – Byte-identical detection using size, a 64 KiB prefix, then full SHA-256.
+- **History and undo** – Browse completed, interrupted and undone runs in one place.
+- **Plain English UI** – Every label, message and confirmation reads the same way.
+- **Light and dark** – A calm layout in both themes, with a system-aware default.
+- **Portable mode** – Add `portable.flag` beside the executable to keep data in `tidyfolder-data`.
+
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=1e3a8a&height=2&section=header"/>
 
 ## 🖼️ Screenshots
 
@@ -98,9 +110,11 @@ System folders, drive roots, the user-profile root, the app folder and TidyFolde
 
 All screenshots are captured from the real application – no mockups or stock photos.
 
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=1e3a8a&height=2&section=header"/>
+
 ## 📥 Install
 
-### Windows 10/11 (recommended)
+### Windows 10/11 (Recommended)
 
 1. Open [Releases](https://github.com/TajkirHossen-14/TidyFolder/releases/latest).
 2. Download `TidyFolder-windows-x64.zip` and its `.sha256` file.
@@ -112,7 +126,7 @@ Current release: **1.0.0**, Windows 10/11 64-bit, about 120 MB on disk.
 > [!WARNING]
 > The 1.0.0 Windows build is **unsigned**. SmartScreen may show “Unknown publisher”. Compare the published SHA-256 values on the [download page](https://tajkirhossen-14.github.io/TidyFolder/download/) before running. A hash is a checksum, not a signature – do not bypass a warning if the hash does not match.
 
-### From source
+### From Source
 
 Requires Python 3.11 or newer.
 
@@ -130,6 +144,8 @@ Build the Windows launcher with:
 
 See [docs/BUILD.md](docs/BUILD.md) for packaging, hashing and troubleshooting.
 
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=1e3a8a&height=2&section=header"/>
+
 ## 💻 Command Line
 
 | Command | What It Does |
@@ -144,6 +160,8 @@ See [docs/BUILD.md](docs/BUILD.md) for packaging, hashing and troubleshooting.
 | `tidyfolder gui` | Open the desktop interface. |
 
 Exit codes: `0` success, `1` partial success, `2` usage or safety refusal, `3` unexpected error.
+
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=1e3a8a&height=2&section=header"/>
 
 ## 📍 Where Data Lives
 
@@ -187,9 +205,13 @@ Run the website checks with:
 .\.venv\Scripts\python tools\check_website.py
 ```
 
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=1e3a8a&height=2&section=header"/>
+
 ## 🫱🏻‍🫲🏼 Contributing
 
 Bug reports and focused pull requests are welcome. Please run the tests and lint checks before opening a PR, and keep the app fully offline – no analytics, telemetry, CDNs or remote fonts.
+
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=1e3a8a&height=2&section=header"/>
 
 ## 📄 License
 
