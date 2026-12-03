@@ -5,6 +5,7 @@ __pycache__/
 .venv/
 build/
 dist/
+release/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
@@ -18,4 +19,5 @@ Thumbs.db
 desktop.ini
 .DS_Store
 # Local screenshots
+build-shots/
 docs/screenshots/*.png
