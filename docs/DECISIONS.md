@@ -60,11 +60,11 @@ Group by size, hash the first 64 KiB, then hash the full file only for prefix ma
 
 ## 15. UI layout and theme
 
-The window uses a left navigation rail and a content stack, not a tab bar: it scales better in Bangla and leaves room for the preview table. Colors come from a small palette module and follow the system light/dark preference unless the user pins a theme. The theme is stored in `settings.json` and applied before the window is shown to avoid a flash.
+The window uses a left navigation rail and a content stack, not a tab bar: it scales better as pages grow and leaves room for the preview table. Colors come from a small palette module and follow the system light/dark preference unless the user pins a theme. The theme is stored in `settings.json` and applied before the window is shown to avoid a flash.
 
-## 16. Translation approach
+## 16. One English dictionary behind a `tr()` helper
 
-Translations are plain Python dictionaries in `ui/i18n.py` with an English fallback, loaded by a tiny `tr()` helper. No compiled `.qm` files and no Qt Linguist dependency means the app can be built with plain PyInstaller and translators can edit one file. Missing keys fall back to English rather than showing placeholders. Bangla uses a bundled system font fallback; labels are laid out with word wrap where needed and tested with the Bangla strings to avoid truncation.
+Every user-facing string lives in a plain Python dictionary in `ui/i18n.py` and is fetched through a tiny `tr()` helper. No compiled `.qm` files and no Qt Linguist dependency means the app builds with plain PyInstaller and copy can be edited in one file. The interface ships in English only; a missing key falls back to the key name so a gap is obvious in tests rather than silently blank. Labels are laid out with word wrap where needed and a test checks that no button or label text is clipped.
 
 ## 17. Undo is journal-driven and idempotent
 
@@ -94,7 +94,7 @@ by the server on the next start.
 
 There is no Save button. The Settings page writes through the same atomic
 `save_settings()` used by the CLI after a 400 ms debounce, then emits `defaults_changed`,
-`rules_changed`, `language_changed(message)` or `theme_changed(mode)`. `MainWindow` applies
+`rules_changed` or `theme_changed(mode)`. `MainWindow` applies
 the change immediately and restarts the watcher only when the watch signature actually
 changed. A failed autostart write shows a localized warning but keeps the rest of the
 settings, so a locked-down registry cannot break the page.
@@ -124,3 +124,36 @@ after the user edits the tree. Removing duplicates only uses the Recycle Bin thr
 `send2trash`; moving them targets a user-chosen folder and uses numbered names on
 collision. Neither path unlinks a file, so a mistaken cleanup is still recoverable from
 the Recycle Bin.
+\
+
+## 26. The website is a hand-written static site
+
+`website/` contains plain HTML, one stylesheet, one small script and local images. There is no framework, bundler, package manifest or build step, so Pages publishes the repository content as-is and a contributor can preview it with any static file server. This keeps the site as easy to audit as the desktop app and avoids a Node toolchain that the project does not otherwise need.
+
+## 27. Pages publishes only `website/`
+
+`.github/workflows/pages.yml` runs `tools/check_website.py`, uploads the `website/` directory as the Pages artifact and deploys it through the official Pages actions. Build output, tests, virtual environments and the packaging ZIP never enter the artifact. The workflow has not been exercised against a live Pages deployment; this limitation is stated in the website documentation rather than pretending the deployment was tested.
+
+## 28. Relative URLs and canonical project URLs
+
+All asset references are relative, including from `website/download/`, so the site works at both a project path such as `/TidyFolder/` and the root of a custom domain. Canonical and Open Graph values use the project origin `https://tajkirhossen-14.github.io/TidyFolder/` and repository `https://github.com/TajkirHossen-14/TidyFolder`. Those absolute metadata URLs, the sitemap and `robots.txt` must be changed together if the project moves; the checker fails if a page uses a root-absolute local asset.
+
+## 29. Release hashes are measured, never invented
+
+`release.json` and both download pages publish the launcher hash measured from the packaged `dist/TidyFolder/TidyFolder.exe` and the ZIP hash measured after `scripts/make_release.py` builds the archive. The initial page intentionally showed a null ZIP value rather than a made-up checksum; after the verified 1.0.0 build it shows the measured values. The page states that the build is unsigned, that a hash is not a signature, and that SmartScreen may warn. `signed` remains `false` until a real code-signing certificate is used.
+
+## 30. A meta CSP, because Pages cannot set headers
+
+GitHub Pages does not allow custom response headers, so the site uses a `<meta http-equiv="Content-Security-Policy">` policy in each page. It permits same-origin styles, scripts and images, permits inline JSON-LD with a hash, blocks framing and remote requests, and does not allow inline event handlers. The limitation (meta CSP cannot cover every directive a header can) is accepted rather than adding a third-party proxy or server.
+
+## 31. A single English site tree
+
+The site is one English tree with one URL per page. There is no language switch, no `hreflang` set and no second page tree to keep in sync, so a copy edit lands in exactly one place and cannot drift. The theme preference is the only thing stored in `localStorage`; no personal data is collected. `tools/check_website.py` fails the build if any Bengali text, `hreflang` link or language-switch markup ever returns.
+
+## 32. Screenshots come from the real application
+
+`scripts/make_screenshots.py` starts the real `MainWindow` offscreen against a seeded demo folder, switches the theme through the application, and captures PNG plus WebP files. The gallery therefore shows the product people actually download. Marketing-style mockups, stock photos and fabricated app windows are not used.
+
+## 33. No analytics, cookies, remote fonts or third-party scripts
+
+The site collects nothing. There is no analytics tag, no CDN, no font CDN, no embedded video and no cookie banner, because there are no cookies. Manrope is a self-hosted WOFF2 file under `assets/fonts/` with its SIL OFL 1.1 licence; the only stored value is the visitor's light/dark preference. This matches the desktop app's offline promise while giving the text a modern, consistent voice.

@@ -16,6 +16,7 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QPlainTextEdit,
     QPushButton,
+    QSizePolicy,
     QSplitter,
     QTableView,
     QVBoxLayout,
@@ -43,8 +44,8 @@ class HistoryPage(QWidget):
 
     def _build(self) -> None:
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(28, 22, 28, 20)
-        outer.setSpacing(14)
+        outer.setContentsMargins(32, 26, 32, 22)
+        outer.setSpacing(16)
 
         header = QHBoxLayout()
         header_text = QVBoxLayout()
@@ -53,6 +54,8 @@ class HistoryPage(QWidget):
         self.subtitle_label = QLabel()
         self.subtitle_label.setObjectName("PageSubtitle")
         self.subtitle_label.setWordWrap(True)
+        self.subtitle_label.setFixedWidth(540)
+        self.subtitle_label.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Preferred)
         header_text.addWidget(self.title_label)
         header_text.addWidget(self.subtitle_label)
         header.addLayout(header_text)
@@ -65,10 +68,13 @@ class HistoryPage(QWidget):
         self.undo_button.setProperty("role", "primary")
         self.undo_button.clicked.connect(self.undo_selected)
         self.undo_button.setEnabled(False)
-        header.addWidget(self.refresh_button)
-        header.addWidget(self.open_button)
-        header.addWidget(self.undo_button)
+        self.action_row = QHBoxLayout()
+        self.action_row.addStretch(1)
+        self.action_row.addWidget(self.refresh_button)
+        self.action_row.addWidget(self.open_button)
+        self.action_row.addWidget(self.undo_button)
         outer.addLayout(header)
+        outer.addLayout(self.action_row)
 
         self.banner = QLabel()
         self.banner.setObjectName("WarningBanner")

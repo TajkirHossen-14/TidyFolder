@@ -12,7 +12,7 @@ from tidyfolder import __version__
 from tidyfolder.core.journal import JournalWriter
 from tidyfolder.core.models import OrganizeMode, WatchFolder
 from tidyfolder.core.settings import load_settings
-from tidyfolder.ui.i18n import EN, set_language, tr
+from tidyfolder.ui.i18n import EN, tr
 from tidyfolder.ui.main_window import MainWindow
 
 
@@ -23,7 +23,6 @@ def window(qtbot, tmp_path: Path):
     qtbot.addWidget(win)
     yield win
     win.shutdown()
-    set_language("en")
 
 
 def test_window_builds_every_page(window: MainWindow) -> None:
@@ -42,21 +41,6 @@ def test_navigation_switches_pages(window: MainWindow) -> None:
     assert window.stack.currentIndex() == 4
 
 
-def test_language_switch_updates_the_shell(qtbot, tmp_path: Path) -> None:
-    settings, settings_path = make_settings_folder(tmp_path, language="bn")
-    win = MainWindow(settings, settings_path, settings_path.parent)
-    qtbot.addWidget(win)
-    try:
-        assert win.nav_buttons[0].text() != EN["nav.organize"]
-        assert win.file_menu.title().replace("&", "")
-        win.settings_page.language_changed.emit("en")
-        assert win.nav_buttons[0].text() == EN["nav.organize"]
-        assert win.organize_page.title_label.text() == EN["organize.title"]
-    finally:
-        win.shutdown()
-        set_language("en")
-
-
 def test_theme_is_applied_from_settings(qtbot, tmp_path: Path) -> None:
     settings, settings_path = make_settings_folder(tmp_path, theme="dark")
     win = MainWindow(settings, settings_path, settings_path.parent)
@@ -65,9 +49,9 @@ def test_theme_is_applied_from_settings(qtbot, tmp_path: Path) -> None:
         app = QApplication.instance()
         assert app is not None
         background = app.palette().window().color().name().upper()
-        assert background == "#101619"
+        assert background == "#0B1020"
         win.settings_page.theme_changed.emit("light")
-        assert app.palette().window().color().name().upper() == "#F4F6F7"
+        assert app.palette().window().color().name().upper() == "#F8FAFC"
     finally:
         win.shutdown()
 

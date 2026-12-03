@@ -224,7 +224,6 @@ class RuleDialog(QDialog):
 class SettingsPage(QWidget):
     defaults_changed = Signal()
     rules_changed = Signal()
-    language_changed = Signal(str)
     theme_changed = Signal(str)
     activity = Signal(str)
 
@@ -303,17 +302,11 @@ class SettingsPage(QWidget):
         layout.setSpacing(12)
 
         appearance, form = self._card("settings.appearance")
-        self.language_label = QLabel()
-        self.language_combo = QComboBox()
-        for code in ("system", "en", "bn"):
-            self.language_combo.addItem("", code)
-        self.language_combo.currentIndexChanged.connect(self._language_changed)
         self.theme_label = QLabel()
         self.theme_combo = QComboBox()
         for code in ("system", "light", "dark"):
             self.theme_combo.addItem("", code)
         self.theme_combo.currentIndexChanged.connect(self._theme_changed)
-        form.addRow(self.language_label, self.language_combo)
         form.addRow(self.theme_label, self.theme_combo)
         layout.addWidget(appearance)
 
@@ -414,7 +407,9 @@ class SettingsPage(QWidget):
         self.rules_empty = QLabel()
         self.rules_empty.setObjectName("Muted")
         self.rules_empty.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        layout.addWidget(self.rules_empty)
+        self.rules_empty.setWordWrap(True)
+        self.rules_empty.setMaximumWidth(520)
+        layout.addWidget(self.rules_empty, 0, Qt.AlignmentFlag.AlignHCenter)
         buttons = QHBoxLayout()
         self.add_button = QPushButton()
         self.add_button.setProperty("role", "primary")
@@ -438,6 +433,17 @@ class SettingsPage(QWidget):
         self.export_button.clicked.connect(self.export_rules_file)
         self.reset_button = QPushButton()
         self.reset_button.clicked.connect(self.reset_rules)
+        buttons.setSpacing(6)
+        for button in (
+            self.add_button,
+            self.edit_button,
+            self.duplicate_button,
+            self.delete_button,
+            self.import_button,
+            self.export_button,
+            self.reset_button,
+        ):
+            button.setMinimumHeight(36)
         buttons.addWidget(self.add_button)
         buttons.addWidget(self.edit_button)
         buttons.addWidget(self.duplicate_button)
@@ -445,10 +451,14 @@ class SettingsPage(QWidget):
         buttons.addWidget(self.up_button)
         buttons.addWidget(self.down_button)
         buttons.addStretch(1)
-        buttons.addWidget(self.import_button)
-        buttons.addWidget(self.export_button)
-        buttons.addWidget(self.reset_button)
         layout.addLayout(buttons)
+        file_buttons = QHBoxLayout()
+        file_buttons.setSpacing(6)
+        file_buttons.addStretch(1)
+        file_buttons.addWidget(self.import_button)
+        file_buttons.addWidget(self.export_button)
+        file_buttons.addWidget(self.reset_button)
+        layout.addLayout(file_buttons)
         return page
 
     def _build_about(self) -> QWidget:
@@ -477,11 +487,7 @@ class SettingsPage(QWidget):
             key = widget.property("translation_key")
             if key:
                 widget.setText(tr(str(key)))
-        self.language_label.setText(tr("settings.language"))
         self.theme_label.setText(tr("settings.theme"))
-        self.language_combo.setItemText(0, tr("settings.lang_system"))
-        self.language_combo.setItemText(1, tr("settings.lang_en"))
-        self.language_combo.setItemText(2, tr("settings.lang_bn"))
         self.theme_combo.setItemText(0, tr("settings.theme_system"))
         self.theme_combo.setItemText(1, tr("settings.theme_light"))
         self.theme_combo.setItemText(2, tr("settings.theme_dark"))
@@ -520,19 +526,13 @@ class SettingsPage(QWidget):
         self.about_label.setText(tr("settings.about_text", version=__version__, data=self.data_dir))
         self.open_data_button.setText(tr("settings.open_data"))
         self.status_label.setText("")
-        if self.settings.language != "system":
-            index = self.language_combo.findData(self.settings.language)
-            if index >= 0:
-                with QSignalBlocker(self.language_combo):
-                    self.language_combo.setCurrentIndex(index)
         self._refresh_rules()
 
     # -- synchronisation -------------------------------------------------
     def _sync_from_settings(self) -> None:
         s = self.settings
         controls = [
-            self.language_combo,
-            self.theme_combo,
+                self.theme_combo,
             self.mode_combo,
             self.include_check,
             self.depth_spin,
@@ -549,7 +549,6 @@ class SettingsPage(QWidget):
             self.ignore_edit,
         ]
         blockers = [QSignalBlocker(widget) for widget in controls]
-        self._set_combo(self.language_combo, s.language)
         self._set_combo(self.theme_combo, s.theme)
         self._set_combo(self.mode_combo, s.mode.value)
         self._set_combo(self.date_combo, s.date_source.value)
@@ -577,14 +576,6 @@ class SettingsPage(QWidget):
             combo.setCurrentIndex(index)
 
     # -- general handlers ------------------------------------------------
-    def _language_changed(self, *_args: object) -> None:
-        code = self.language_combo.currentData()
-        if not isinstance(code, str):
-            return
-        self.settings.language = code
-        self._persist()
-        self.language_changed.emit(code)
-
     def _theme_changed(self, *_args: object) -> None:
         code = self.theme_combo.currentData()
         if not isinstance(code, str):

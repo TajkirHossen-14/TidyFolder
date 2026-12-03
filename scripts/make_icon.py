@@ -17,7 +17,7 @@ def _lerp(first: tuple[int, int, int], second: tuple[int, int, int], factor: flo
 def build_icon() -> Image.Image:
     image = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
-    top, bottom = (14, 116, 108), (8, 66, 62)
+    top, bottom = (30, 58, 138), (12, 30, 74)
     for y in range(SIZE):
         draw.line([(0, y), (SIZE, y)], fill=(*_lerp(top, bottom, y / SIZE), 255))
     mask = Image.new("L", (SIZE, SIZE), 0)
@@ -31,8 +31,8 @@ def build_icon() -> Image.Image:
     # Sorted lines inside the folder.
     lines = [(170, 350), (248, 320), (326, 290)]
     for left, right in lines:
-        draw.line([(left, 268), (right, 268)], fill=(13, 107, 100, 255), width=20)
-        draw.line([(left, 310), (right, 310)], fill=(13, 107, 100, 110), width=20)
+        draw.line([(left, 268), (right, 268)], fill=(21, 44, 109, 255), width=20)
+        draw.line([(left, 310), (right, 310)], fill=(21, 44, 109, 120), width=20)
     # Small sparkle for the "tidy" touch.
     draw.ellipse((352, 128, 400, 176), fill=(251, 191, 36, 255))
     return image

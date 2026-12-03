@@ -18,7 +18,7 @@ from tidyfolder.ui.formatting import (
     human_size,
     mode_label,
 )
-from tidyfolder.ui.i18n import BN, EN, set_language
+from tidyfolder.ui.i18n import EN
 from tidyfolder.ui.models import HistoryTableModel, PlanTableModel
 
 
@@ -92,16 +92,10 @@ def test_plan_model_skipped_rows_are_not_checkable(tmp_path: Path) -> None:
     assert not model.setData(index, Qt.CheckState.Checked, Qt.ItemDataRole.CheckStateRole)
 
 
-def test_plan_model_headers_follow_language(tmp_path: Path) -> None:
+def test_plan_model_headers_are_english(tmp_path: Path) -> None:
     model = PlanTableModel()
     model.set_plan(_plan(tmp_path, 1))
-    set_language("en")
     assert model.headerData(1, Qt.Orientation.Horizontal) == EN["organize.col_name"]
-    set_language("bn")
-    try:
-        assert model.headerData(1, Qt.Orientation.Horizontal) == BN["organize.col_name"]
-    finally:
-        set_language("en")
 
 
 def _summary(tmp_path: Path, **overrides) -> RunSummary:

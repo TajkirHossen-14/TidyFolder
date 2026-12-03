@@ -1,8 +1,4 @@
 @font-face { font-family: "Manrope"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("../fonts/manrope-latin-var.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Hind Siliguri"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/hind-siliguri-bengali-400.woff2") format("woff2"); unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1; }
-@font-face { font-family: "Hind Siliguri"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/hind-siliguri-bengali-500.woff2") format("woff2"); unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1; }
-@font-face { font-family: "Hind Siliguri"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/hind-siliguri-bengali-600.woff2") format("woff2"); unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1; }
-@font-face { font-family: "Hind Siliguri"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/hind-siliguri-bengali-700.woff2") format("woff2"); unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1; }
 
 /* TidyFolder website – one stylesheet, no third-party assets. */
 
@@ -34,7 +30,7 @@
   --radius: 16px;
   --radius-lg: 24px;
   --container: 1180px;
-  --font: "Manrope", "Hind Siliguri", "Segoe UI", "Noto Sans Bengali", "Nirmala UI", "Noto Sans", system-ui, -apple-system, sans-serif;
+  --font: "Manrope", "Segoe UI", "Noto Sans", system-ui, -apple-system, sans-serif;
   --mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 
@@ -312,78 +308,6 @@ transition: opacity 200ms ease, transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
   :root:not([data-theme="light"]) .icon-button .moon { opacity: 1; transform: rotate(0deg) scale(1); }
 }
 
-.lang-menu { position: relative; flex: none; }
-.lang-menu > summary {
-  list-style: none;
-  position: relative;
-}
-.lang-menu > summary::-webkit-details-marker { display: none; }
-.lang-menu > summary::marker { content: ""; }
-.lang-menu[open] > summary {
-  color: var(--accent-text);
-  border-color: var(--accent);
-  background: var(--accent-soft);
-}
-.lang-menu .lang-menu__globe {
-  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.lang-menu[open] .lang-menu__globe { transform: rotate(-18deg); }
-.lang-menu__panel {
-  position: absolute;
-  top: calc(100% + 0.55rem);
-  right: 0;
-  z-index: 70;
-  display: grid;
-  width: 12.25rem;
-  padding: 0.35rem;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg-elev);
-  box-shadow: var(--shadow-lg);
-  transform-origin: top right;
-}
-.lang-menu__option {
-  display: grid;
-  grid-template-columns: 16px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 42px;
-  padding: 0.3rem 0.55rem;
-  border-radius: 8px;
-  color: var(--text);
-  text-decoration: none;
-  font-size: 0.9rem;
-  font-weight: 620;
-}
-.lang-menu__option + .lang-menu__option { margin-top: 2px; }
-.lang-menu__option:hover { color: var(--text); background: var(--bg-soft); }
-.lang-menu__option.is-current {
-  background: var(--accent-soft);
-  color: var(--accent-text);
-}
-.lang-menu__check {
-  width: 16px;
-  height: 16px;
-  color: var(--accent);
-}
-.lang-menu__name { min-width: 0; }
-.lang-menu__code {
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.66rem;
-  font-weight: 650;
-  letter-spacing: 0.04em;
-}
-.lang-menu[open] > .lang-menu__panel { animation: lang-menu-in 210ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.lang-menu.is-closing > .lang-menu__panel { animation: lang-menu-out 160ms ease both; }
-@keyframes lang-menu-in {
-  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes lang-menu-out {
-  from { opacity: 1; transform: none; }
-  to { opacity: 0; transform: translateY(-5px) scale(0.98); }
-}
 
 .site-header .header-cta { min-height: 38px; padding: 0.44rem 0.82rem; font-size: 0.87rem; border-radius: 9px; }
 
@@ -453,25 +377,7 @@ margin-top: 0.45rem;
 padding: 0.55rem 0.1rem 0.15rem;
 border-top: 1px solid var(--border);
 }
-.nav-drawer__tools .lang-menu { flex: none; }
 .nav-drawer__tools .icon-button { width: 38px; height: 38px; }
-.nav-drawer__panel .lang-menu__panel {
-  top: auto;
-  right: auto;
-  bottom: calc(100% + 0.5rem);
-  left: 0;
-  transform-origin: bottom left;
-}
-.nav-drawer__panel .lang-menu[open] > .lang-menu__panel { animation-name: lang-menu-in-up; }
-.nav-drawer__panel .lang-menu.is-closing > .lang-menu__panel { animation-name: lang-menu-out-up; }
-@keyframes lang-menu-in-up {
-  from { opacity: 0; transform: translateY(6px) scale(0.98); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes lang-menu-out-up {
-  from { opacity: 1; transform: none; }
-  to { opacity: 0; transform: translateY(5px) scale(0.98); }
-}
 
 @media (max-width: 1160px) {
 .site-header .header-cta { display: none; }
@@ -491,17 +397,13 @@ to { opacity: 0; transform: translateY(-7px) scale(0.98); }
 @media (prefers-reduced-motion: reduce) {
 .nav-drawer[open] .nav-drawer__panel,
 .nav-drawer.is-closing .nav-drawer__panel,
-.lang-menu[open] > .lang-menu__panel,
-.lang-menu.is-closing > .lang-menu__panel,
 .faq details[open] .faq__body { animation: none; }
-.lang-menu__globe,
 .faq summary::after { transition: none; }
 }
 
 @media (max-width: 900px) {
 .site-nav { display: none; }
 .site-header .header-cta { display: none; }
-.header-actions > .lang-menu,
 .header-actions > [data-theme-toggle] { display: none; }
 .nav-drawer { display: block; }
 }

@@ -21,14 +21,12 @@ def test_defaults_are_sane() -> None:
     settings = Settings()
     assert settings.mode is OrganizeMode.BY_TYPE
     assert settings.conflict_policy is ConflictPolicy.RENAME
-    assert settings.language in {"system", "en", "bn"}
     assert settings.rules
     assert settings.plan_options().fallback_folder == "Others"
 
 
 def test_save_and_load_round_trip(tmp_path: Path) -> None:
     settings = Settings(
-        language="bn",
         theme="dark",
         mode=OrganizeMode.BY_DATE,
         conflict_policy=ConflictPolicy.SKIP,
@@ -44,7 +42,6 @@ def test_save_and_load_round_trip(tmp_path: Path) -> None:
     path = tmp_path / "settings.json"
     save_settings(path, settings)
     loaded = load_settings(path)
-    assert loaded.language == "bn"
     assert loaded.mode is OrganizeMode.BY_DATE
     assert loaded.conflict_policy is ConflictPolicy.SKIP
     assert loaded.include_subfolders
@@ -58,14 +55,15 @@ def test_save_and_load_round_trip(tmp_path: Path) -> None:
 
 
 def test_load_missing_file_uses_defaults(tmp_path: Path) -> None:
-    assert load_settings(tmp_path / "none.json").language == "system"
+    loaded = load_settings(tmp_path / "none.json")
+    assert loaded.theme == "system"
 
 
 def test_corrupt_file_is_backed_up_and_replaced(tmp_path: Path) -> None:
     path = tmp_path / "settings.json"
     path.write_text("{definitely not json", encoding="utf-8")
     settings = load_settings(path)
-    assert settings.language == "system"
+    assert settings.theme == "system"
     backups = list(tmp_path.glob("settings.corrupt-*.json"))
     assert backups and backups[0].read_text(encoding="utf-8") == "{definitely not json"
 
@@ -80,8 +78,7 @@ def test_invalid_values_are_coerced(tmp_path: Path) -> None:
                 "max_depth": -4,
                 "min_age_seconds": 99999,
                 "theme": "neon",
-                "language": "fr",
-                "ignore_patterns": ["ok", " "],
+                        "ignore_patterns": ["ok", " "],
                 "rules": [{"id": "bad"}],
                 "recent_folders": "nope",
                 "watch_folders": [{"path": "C:/x", "mode": "bad"}, "bad"],
@@ -95,7 +92,6 @@ def test_invalid_values_are_coerced(tmp_path: Path) -> None:
     assert loaded.max_depth == 1
     assert loaded.min_age_seconds == 3600
     assert loaded.theme == "system"
-    assert loaded.language == "system"
     assert loaded.ignore_patterns == ["ok"]
     assert loaded.rules == []
     assert loaded.recent_folders == []

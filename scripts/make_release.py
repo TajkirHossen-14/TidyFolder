@@ -77,7 +77,7 @@ def update_release_json(version: str, released: str, exe_hash: str, zip_hash: st
 
 
 def update_download_pages(exe_hash: str, zip_hash: str) -> None:
-    for relative in ("website/download/index.html", "website/bn/download/index.html"):
+    for relative in ("website/download/index.html",):
         path = ROOT / relative
         text = path.read_text(encoding="utf-8")
         for element_id, digest in (("zip-hash", zip_hash), ("exe-hash", exe_hash)):

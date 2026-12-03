@@ -19,6 +19,7 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QProgressBar,
     QPushButton,
+    QSizePolicy,
     QSpinBox,
     QStackedWidget,
     QTableView,
@@ -32,6 +33,7 @@ from tidyfolder.core.safety import SafetyLevel, check_folder
 from tidyfolder.core.settings import Settings, save_settings
 from tidyfolder.ui.formatting import human_size, mode_label, update_mode_combo
 from tidyfolder.ui.i18n import tr
+from tidyfolder.ui.icons import empty_folder_icon
 from tidyfolder.ui.models import PlanTableModel
 from tidyfolder.ui.workers import ExecuteThread, ScanThread, UndoThread
 
@@ -60,8 +62,8 @@ class OrganizePage(QWidget):
     # -- construction -----------------------------------------------------
     def _build(self) -> None:
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(28, 22, 28, 20)
-        outer.setSpacing(14)
+        outer.setContentsMargins(32, 26, 32, 22)
+        outer.setSpacing(16)
 
         header = QHBoxLayout()
         header_text = QVBoxLayout()
@@ -71,12 +73,17 @@ class OrganizePage(QWidget):
         self.subtitle_label = QLabel()
         self.subtitle_label.setObjectName("PageSubtitle")
         self.subtitle_label.setWordWrap(True)
+        self.subtitle_label.setFixedWidth(600)
+        self.subtitle_label.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Preferred)
         header_text.addWidget(self.title_label)
         header_text.addWidget(self.subtitle_label)
         header.addLayout(header_text)
         header.addStretch(1)
         self.badge_label = self._badge()
-        header.addWidget(self.badge_label)
+        self.badge_label.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
+        self.badge_label.setMinimumWidth(self.badge_label.sizeHint().width())
+        self.badge_label.setWordWrap(False)
+        header.addWidget(self.badge_label, 0, Qt.AlignmentFlag.AlignTop)
         outer.addLayout(header)
 
         card = QFrame()
@@ -121,7 +128,7 @@ class OrganizePage(QWidget):
         self.depth_label.setObjectName("Muted")
         self.depth_spin = QSpinBox()
         self.depth_spin.setRange(1, 50)
-        self.depth_spin.setMaximumWidth(72)
+        self.depth_spin.setFixedWidth(92)
         options_row.addWidget(self.mode_label)
         options_row.addWidget(self.mode_combo)
         options_row.addSpacing(6)
@@ -184,20 +191,22 @@ class OrganizePage(QWidget):
         self.table = QTableView()
         self.table.setModel(self.model)
         self.table.setAlternatingRowColors(True)
+        self.table.setShowGrid(False)
         self.table.setSelectionBehavior(QTableView.SelectionBehavior.SelectRows)
         self.table.setSelectionMode(QTableView.SelectionMode.ExtendedSelection)
         self.table.verticalHeader().setVisible(False)
-        self.table.verticalHeader().setDefaultSectionSize(34)
+        self.table.verticalHeader().setDefaultSectionSize(40)
         self.table.horizontalHeader().setHighlightSections(False)
+        self.table.horizontalHeader().setFixedHeight(38)
         self.table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Fixed)
         self.table.setColumnWidth(0, 40)
         for column in (1, 2, 4, 6):
             self.table.horizontalHeader().setSectionResizeMode(column, QHeaderView.ResizeMode.Interactive)
         self.table.setColumnWidth(1, 250)
-        self.table.setColumnWidth(2, 130)
-        self.table.setColumnWidth(3, 90)
-        self.table.setColumnWidth(4, 130)
-        self.table.setColumnWidth(6, 195)
+        self.table.setColumnWidth(2, 125)
+        self.table.setColumnWidth(3, 80)
+        self.table.setColumnWidth(4, 140)
+        self.table.setColumnWidth(6, 96)
         self.table.horizontalHeader().setSectionResizeMode(5, QHeaderView.ResizeMode.Stretch)
         self.table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.table.customContextMenuRequested.connect(self._context_menu)
@@ -207,6 +216,10 @@ class OrganizePage(QWidget):
         empty_layout = QVBoxLayout(self.empty)
         empty_layout.setContentsMargins(24, 24, 24, 24)
         empty_layout.addStretch(1)
+        self.empty_icon = QLabel()
+        self.empty_icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.empty_icon.setContentsMargins(0, 0, 0, 8)
+        empty_layout.addWidget(self.empty_icon)
         self.empty_title = QLabel()
         self.empty_title.setObjectName("PageTitle")
         self.empty_title.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -229,7 +242,7 @@ class OrganizePage(QWidget):
         self.note_label.setWordWrap(True)
         self.run_button = QPushButton()
         self.run_button.setProperty("role", "primary")
-        self.run_button.setMinimumHeight(40)
+        self.run_button.setMinimumHeight(44)
         self.run_button.clicked.connect(self.run_plan)
         self.run_button.setEnabled(False)
         footer.addWidget(self.note_label, 1)
@@ -242,6 +255,11 @@ class OrganizePage(QWidget):
         badge.setObjectName("Badge")
         badge.setText(tr("organize.badge"))
         return badge
+
+    def apply_colors(self, colors: object) -> None:
+        muted = getattr(colors, "muted", "#64748B")
+        accent = getattr(colors, "accent", "#1E3A8A")
+        self.empty_icon.setPixmap(empty_folder_icon(muted, accent))
 
     def _depth_enabled(self) -> None:
         self.depth_spin.setEnabled(self.include_check.isChecked())

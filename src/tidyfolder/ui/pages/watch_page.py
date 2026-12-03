@@ -19,6 +19,8 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QMessageBox,
     QPushButton,
+    QSizePolicy,
+    QSpinBox,
     QTableWidget,
     QTableWidgetItem,
     QVBoxLayout,
@@ -135,15 +137,13 @@ class WatchPage(QWidget):
         self.subtitle_label = QLabel()
         self.subtitle_label.setObjectName("PageSubtitle")
         self.subtitle_label.setWordWrap(True)
+        self.subtitle_label.setFixedWidth(520)
+        self.subtitle_label.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Preferred)
         text.addWidget(self.title_label)
         text.addWidget(self.subtitle_label)
         header.addLayout(text)
         header.addStretch(1)
         outer.addLayout(header)
-        self.intro = QLabel()
-        self.intro.setObjectName("Hint")
-        self.intro.setWordWrap(True)
-        outer.addWidget(self.intro)
         self.table = QTableWidget(0, 4)
         self.table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
@@ -173,18 +173,27 @@ class WatchPage(QWidget):
         self.remove_button.clicked.connect(self.remove_folder)
         self.settle_label = QLabel()
         self.settle_label.setObjectName("Hint")
+        self.settle_spin = QSpinBox()
+        self.settle_spin.setRange(1, 3600)
+        self.settle_spin.setFixedWidth(92)
+        self.settle_spin.setValue(int(self.settings.watch_settle_seconds))
+        self.settle_spin.valueChanged.connect(self._settle_changed)
+        buttons.setSpacing(8)
+        for button in (self.add_button, self.edit_button, self.remove_button):
+            button.setMinimumHeight(38)
+        self.settle_label.setWordWrap(False)
         buttons.addWidget(self.add_button)
         buttons.addWidget(self.edit_button)
         buttons.addWidget(self.remove_button)
-        buttons.addStretch(1)
         buttons.addWidget(self.settle_label)
+        self.settle_label.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+        buttons.addStretch(1)
         outer.addLayout(buttons)
         self.table.itemSelectionChanged.connect(self._selection_changed)
 
     def retranslate(self) -> None:
         self.title_label.setText(tr("settings.tab_watch"))
         self.subtitle_label.setText(tr("settings.watch_intro"))
-        self.intro.setText(tr("settings.watch_intro"))
         self.table.setHorizontalHeaderLabels([
             tr("settings.watch_path"),
             tr("settings.watch_mode"),
@@ -224,6 +233,15 @@ class WatchPage(QWidget):
         index = self._selected_index()
         self.edit_button.setEnabled(index >= 0)
         self.remove_button.setEnabled(index >= 0)
+
+    def _settle_changed(self, value: int) -> None:
+        if int(self.settings.watch_settle_seconds) == value:
+            return
+        self.settings.watch_settle_seconds = value
+        try:
+            save_settings(self.settings_path, self.settings)
+        except OSError as exc:
+            QMessageBox.warning(self, tr("common.warning"), str(exc))
 
     def _save(self) -> None:
         try:

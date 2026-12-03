@@ -23,6 +23,7 @@ class Colors:
     accent_hover: str
     accent_soft: str
     accent_text: str
+    on_accent: str
     danger: str
     danger_soft: str
     warning: str
@@ -33,54 +34,56 @@ class Colors:
 
 
 LIGHT = Colors(
-    background="#F4F6F7",
+    background="#F8FAFC",
     surface="#FFFFFF",
-    raised="#FBFCFC",
-    sidebar="#EDF1F1",
-    text="#17201F",
-    muted="#5B6B69",
-    faint="#8A9997",
-    border="#DCE4E3",
-    accent="#0E746A",
-    accent_hover="#0A5F57",
-    accent_soft="#DDF1EE",
-    accent_text="#084C46",
+    raised="#F1F5F9",
+    sidebar="#FFFFFF",
+    text="#0F172A",
+    muted="#64748B",
+    faint="#94A3B8",
+    border="#E2E8F0",
+    accent="#1E3A8A",
+    accent_hover="#152C6D",
+    accent_soft="#EDF3FF",
+    accent_text="#183273",
+    on_accent="#FFFFFF",
     danger="#B42318",
-    danger_soft="#FDECEA",
-    warning="#8A5A00",
-    warning_soft="#FFF5DF",
-    success="#0B6B45",
-    selection="#E3F2EF",
-    shadow="rgba(20, 45, 42, 28)",
+    danger_soft="#FEF3F2",
+    warning="#B54708",
+    warning_soft="#FFFAEB",
+    success="#047857",
+    selection="#EDF3FF",
+    shadow="rgba(15, 23, 42, 30)",
 )
 
 DARK = Colors(
-    background="#101619",
-    surface="#182024",
-    raised="#1D272C",
-    sidebar="#141B1F",
-    text="#E8F0EE",
-    muted="#A0B2AF",
-    faint="#768784",
-    border="#2A373B",
-    accent="#39C4B2",
-    accent_hover="#5BD6C6",
-    accent_soft="#173B38",
-    accent_text="#B8F3EA",
-    danger="#FF8A80",
-    danger_soft="#3A1D1B",
-    warning="#F0C36A",
-    warning_soft="#332A18",
-    success="#6BD9A6",
-    selection="#1E3A37",
-    shadow="rgba(0, 0, 0, 90)",
+    background="#0B1020",
+    surface="#131A2E",
+    raised="#1A2340",
+    sidebar="#0E1424",
+    text="#E5E7EB",
+    muted="#94A3B8",
+    faint="#64748B",
+    border="#263148",
+    accent="#9FB7FF",
+    accent_hover="#C7D6FF",
+    accent_soft="#172447",
+    accent_text="#C9D8FF",
+    on_accent="#0B1020",
+    danger="#FCA5A5",
+    danger_soft="#3F1D1D",
+    warning="#FCD34D",
+    warning_soft="#3B2F14",
+    success="#6EE7B7",
+    selection="#1A2A52",
+    shadow="rgba(0, 0, 0, 110)",
 )
 
 
 def _stylesheet(c: Colors) -> str:
     return f"""
     * {{
-        font-family: "Segoe UI", "Noto Sans Bengali", "Nirmala UI", "Noto Sans", sans-serif;
+        font-family: "Segoe UI", "Noto Sans", system-ui, sans-serif;
         font-size: 10pt;
         outline: none;
     }}
@@ -92,8 +95,9 @@ def _stylesheet(c: Colors) -> str:
         color: {c.text};
     }}
     QLabel#PageTitle {{
-        font-size: 21pt;
+        font-size: 22pt;
         font-weight: 700;
+        letter-spacing: -0.4px;
         color: {c.text};
     }}
     QLabel#PageSubtitle {{
@@ -114,10 +118,12 @@ def _stylesheet(c: Colors) -> str:
     QLabel#Badge {{
         background: {c.accent_soft};
         color: {c.accent_text};
-        border-radius: 10px;
-        padding: 3px 9px;
-        font-size: 9pt;
-        font-weight: 600;
+        border: 1px solid {c.accent};
+        border-radius: 12px;
+        padding: 5px 12px;
+        font-size: 8pt;
+        letter-spacing: 0.6px;
+        font-weight: 700;
     }}
     QLabel#WarningBanner {{
         background: {c.warning_soft};
@@ -136,7 +142,7 @@ def _stylesheet(c: Colors) -> str:
     QFrame#Card, QWidget#Card {{
         background: {c.surface};
         border: 1px solid {c.border};
-        border-radius: 12px;
+        border-radius: 14px;
     }}
     QFrame#Separator {{
         background: {c.border};
@@ -156,11 +162,24 @@ def _stylesheet(c: Colors) -> str:
         color: {c.muted};
         font-size: 8.5pt;
     }}
+        QLabel#SidebarStatus {{
+            color: {c.muted};
+            font-size: 8.5pt;
+        }}
+        QLabel#StatusDot {{
+            background: {c.success};
+            border-radius: 4px;
+        }}
+        QLabel#SidebarMeta {{
+            color: {c.muted};
+            font-size: 8.5pt;
+        }}
     QPushButton#NavButton {{
         text-align: left;
-        padding: 10px 14px;
-        border: none;
-        border-radius: 9px;
+        padding: 11px 14px;
+        min-height: 22px;
+        border: 1px solid transparent;
+        border-radius: 10px;
         background: transparent;
         color: {c.muted};
         font-weight: 550;
@@ -171,16 +190,21 @@ def _stylesheet(c: Colors) -> str:
     }}
     QPushButton#NavButton:checked {{
         background: {c.accent_soft};
+        border-color: {c.accent_soft};
         color: {c.accent_text};
         font-weight: 650;
     }}
     QPushButton {{
-        background: {c.raised};
+        background: {c.surface};
         color: {c.text};
         border: 1px solid {c.border};
-        border-radius: 8px;
-        padding: 7px 14px;
-        min-height: 18px;
+        border-radius: 9px;
+        padding: 8px 12px;
+        min-height: 20px;
+    }}
+    QPushButton:focus {{
+        border: 2px solid {c.accent};
+        padding: 7px 13px;
     }}
     QPushButton:hover {{
         border-color: {c.accent};
@@ -196,10 +220,10 @@ def _stylesheet(c: Colors) -> str:
     }}
     QPushButton[role="primary"] {{
         background: {c.accent};
-        color: #FFFFFF;
+        color: {c.on_accent};
         border: 1px solid {c.accent};
         font-weight: 650;
-        padding: 8px 18px;
+        padding: 9px 18px;
     }}
     QPushButton[role="primary"]:hover {{
         background: {c.accent_hover};
@@ -230,10 +254,10 @@ def _stylesheet(c: Colors) -> str:
     QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QPlainTextEdit, QTextEdit {{
         background: {c.surface};
         border: 1px solid {c.border};
-        border-radius: 8px;
-        padding: 7px 10px;
+        border-radius: 9px;
+        padding: 8px 11px;
         selection-background-color: {c.accent};
-        selection-color: #FFFFFF;
+        selection-color: {c.on_accent};
     }}
     QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QPlainTextEdit:focus, QTextEdit:focus {{
         border: 1px solid {c.accent};
@@ -242,6 +266,31 @@ def _stylesheet(c: Colors) -> str:
         background: {c.background};
         color: {c.faint};
     }}
+    QSpinBox, QDoubleSpinBox {{
+        padding-right: 26px;
+    }}
+    QSpinBox::up-button, QDoubleSpinBox::up-button {{
+        subcontrol-origin: border;
+        subcontrol-position: top right;
+        width: 22px;
+        margin: 3px 3px 0 0;
+        border: none;
+        border-radius: 5px;
+        background: transparent;
+    }}
+    QSpinBox::down-button, QDoubleSpinBox::down-button {{
+        subcontrol-origin: border;
+        subcontrol-position: bottom right;
+        width: 22px;
+        margin: 0 3px 3px 0;
+        border: none;
+        border-radius: 5px;
+        background: transparent;
+    }}
+    QSpinBox::up-button:hover, QSpinBox::down-button:hover {{
+        background: {c.accent_soft};
+    }}
+
     QComboBox::drop-down {{
         border: none;
         width: 24px;
@@ -263,15 +312,15 @@ def _stylesheet(c: Colors) -> str:
     }}
     QTableView, QTreeView, QListView {{
         background: {c.surface};
-        alternate-background-color: {c.raised};
+        alternate-background-color: {c.background};
         border: 1px solid {c.border};
-        border-radius: 10px;
-        gridline-color: {c.border};
+        border-radius: 12px;
+        gridline-color: transparent;
         selection-background-color: {c.selection};
         selection-color: {c.text};
     }}
     QTableView::item, QTreeView::item {{
-        padding: 5px 6px;
+        padding: 6px 7px;
         border: none;
     }}
     QTableView::item:selected, QTreeView::item:selected {{
@@ -279,13 +328,13 @@ def _stylesheet(c: Colors) -> str:
         color: {c.text};
     }}
     QHeaderView::section {{
-        background: {c.surface};
+        background: {c.background};
         color: {c.muted};
         border: none;
         border-bottom: 1px solid {c.border};
-        padding: 8px 6px;
-        font-weight: 600;
-        font-size: 9pt;
+        padding: 9px 7px;
+        font-weight: 650;
+        font-size: 8.5pt;
     }}
     QTableCornerButton::section {{
         background: {c.surface};
@@ -377,8 +426,22 @@ def _stylesheet(c: Colors) -> str:
         border-radius: 6px;
         padding: 6px 8px;
     }}
+    QMenuBar {{
+        background: {c.background};
+        color: {c.muted};
+        padding: 3px 8px;
+    }}
+    QMenuBar::item {{
+        padding: 5px 10px;
+        border-radius: 6px;
+        background: transparent;
+    }}
+    QMenuBar::item:selected {{
+        background: {c.raised};
+        color: {c.text};
+    }}
     QStatusBar {{
-        background: {c.sidebar};
+        background: {c.surface};
         color: {c.muted};
         border-top: 1px solid {c.border};
     }}
@@ -421,7 +484,7 @@ def _build_palette(c: Colors) -> QPalette:
     palette.setColor(QPalette.ColorRole.Button, QColor(c.raised))
     palette.setColor(QPalette.ColorRole.ButtonText, QColor(c.text))
     palette.setColor(QPalette.ColorRole.Highlight, QColor(c.accent))
-    palette.setColor(QPalette.ColorRole.HighlightedText, QColor("#FFFFFF"))
+    palette.setColor(QPalette.ColorRole.HighlightedText, QColor(c.on_accent))
     palette.setColor(QPalette.ColorRole.ToolTipBase, QColor(c.text))
     palette.setColor(QPalette.ColorRole.ToolTipText, QColor(c.background))
     palette.setColor(QPalette.ColorRole.PlaceholderText, QColor(c.faint))
@@ -451,6 +514,7 @@ def apply_theme(app: QApplication, mode: str = "system") -> str:
     if mode not in {"light", "dark"}:
         resolved = "dark" if system_is_dark(app) else "light"
     colors = DARK if resolved == "dark" else LIGHT
+    app.tidyfolder_colors = colors  # type: ignore[attr-defined]
     app.setStyle("Fusion")
     app.setPalette(_build_palette(colors))
     app.setStyleSheet(_stylesheet(colors))

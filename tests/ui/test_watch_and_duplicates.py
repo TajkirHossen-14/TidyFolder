@@ -10,7 +10,7 @@ from ui_helpers import make_settings_folder, write_old_file
 
 from tidyfolder.core.models import OrganizeMode, WatchFolder
 from tidyfolder.core.settings import load_settings
-from tidyfolder.ui.i18n import EN, set_language
+from tidyfolder.ui.i18n import EN
 from tidyfolder.ui.pages.duplicates_page import DuplicatesPage
 from tidyfolder.ui.pages.settings_page import SettingsPage
 from tidyfolder.ui.pages.watch_page import WatchPage
@@ -18,7 +18,6 @@ from tidyfolder.ui.pages.watch_page import WatchPage
 
 @pytest.fixture(autouse=True)
 def quiet_dialogs(monkeypatch) -> None:
-    set_language("en")
     for name in ("warning", "critical", "information"):
         monkeypatch.setattr(
             QMessageBox, name, staticmethod(lambda *args, **kwargs: QMessageBox.StandardButton.Ok)

@@ -46,7 +46,7 @@ tidyfolder = "tidyfolder.cli:main"
 "tidyfolder-gui" = "tidyfolder.app:main"
 
 [project.urls]
-Homepage = "https://github.com/example/tidyfolder"
+Homepage = "https://github.com/TajkirHossen-14/TidyFolder"
 
 [tool.setuptools]
 package-dir = { "" = "src" }

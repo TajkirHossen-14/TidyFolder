@@ -82,7 +82,7 @@ System folders, drive roots, the user-profile root, the app folder and TidyFolde
 - **Watch folders** – tidy a folder after downloads settle, with a configurable delay and duplicate-run protection.
 - **Duplicate finder** – byte-identical detection using size, a 64 KiB prefix, then full SHA-256.
 - **History and undo** – browse completed, interrupted and undone runs in one place.
-- **English and বাংলা** – the complete interface, not a partial translation.
+- **Plain English UI** – every label, message and confirmation reads the same way.
 - **Light and dark** – a calm layout in both themes, with a system-aware default.
 - **Portable mode** – add `portable.flag` beside the executable to keep data in `tidyfolder-data`.
 
@@ -96,7 +96,7 @@ System folders, drive roots, the user-profile root, the app folder and TidyFolde
 | [<img src="website/assets/screenshots/history.webp" alt="History page listing completed and interrupted organizer runs." width="100%">](website/assets/screenshots/history.webp) | [<img src="website/assets/screenshots/duplicates.webp" alt="Duplicate finder showing identical files grouped by size and hash." width="100%">](website/assets/screenshots/duplicates.webp) |
 | *Every run, ready to undo.* | *Byte-identical copies, found locally.* |
 
-All screenshots are captured from the real packaged application – no mockups or stock photos.
+All screenshots are captured from the real application – no mockups or stock photos.
 
 ## 📥 Install
 
@@ -173,10 +173,10 @@ src/tidyfolder/
   constants.py     app name, identifiers and defaults
   core/            pure-Python engine – no Qt imports
   services/        watcher, autostart and OS integration
-  ui/              PySide6 windows, pages, models and translations
+  ui/              PySide6 windows, pages and models
   cli.py           headless command line
   app.py           GUI entry point
-website/           the static bilingual download site
+website/           the static English download site
 docs/              decisions, build notes and website documentation
 tests/             core, services and UI test suites
 ```

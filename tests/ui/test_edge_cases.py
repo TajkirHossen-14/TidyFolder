@@ -16,7 +16,7 @@ from tidyfolder.core.planner import build_plan
 from tidyfolder.core.scanner import ScanOptions, scan
 from tidyfolder.core.settings import load_settings
 from tidyfolder.core.undo import undo_run
-from tidyfolder.ui.i18n import BN, EN, set_language, tr
+from tidyfolder.ui.i18n import EN, tr
 from tidyfolder.ui.main_window import MainWindow
 from tidyfolder.ui.pages.duplicates_page import DuplicatesPage
 from tidyfolder.ui.pages.history_page import HistoryPage
@@ -27,7 +27,6 @@ from tidyfolder.ui.pages.watch_page import WatchPage
 
 @pytest.fixture(autouse=True)
 def quiet_dialogs(monkeypatch) -> None:
-    set_language("en")
     for name in ("warning", "critical", "information"):
         monkeypatch.setattr(
             QMessageBox, name, staticmethod(lambda *args, **kwargs: QMessageBox.StandardButton.Ok)
@@ -161,10 +160,8 @@ def _offenders(widgets: list[tuple[str, object]]) -> list[str]:
     return offenders
 
 
-@pytest.mark.parametrize("language", ["en", "bn"])
-def test_no_button_or_label_text_is_clipped(qtbot, tmp_path: Path, language: str) -> None:
-    set_language(language)
-    settings, settings_path = make_settings_folder(tmp_path, language=language)
+def test_no_button_or_label_text_is_clipped(qtbot, tmp_path: Path) -> None:
+    settings, settings_path = make_settings_folder(tmp_path)
     window = MainWindow(settings, settings_path, settings_path.parent)
     qtbot.addWidget(window)
     window.show()
@@ -178,18 +175,20 @@ def test_no_button_or_label_text_is_clipped(qtbot, tmp_path: Path, language: str
         ]
         for page in pages:
             window.stack.setCurrentWidget(page)
-            page.resize(1100, 700)
+            window.resize(1360, 780)
             QApplication.processEvents()
             assert _offenders(_visible_texts(page)) == []
-        assert all(button.sizeHint().width() <= button.width() for button in window.nav_buttons)
+            assert all(button.sizeHint().width() <= button.width() for button in window.nav_buttons)
+            needed = page.minimumSizeHint().width()
+            assert page.width() >= needed, f"{type(page).__name__} needs {needed}px but has {page.width()}px"
     finally:
         window.shutdown()
-        set_language("en")
 
 
-def test_translated_strings_exist_for_both_languages() -> None:
-    assert set(EN) == set(BN)
+
+def test_english_strings_are_used() -> None:
     assert tr("nav.history") == EN["nav.history"]
+    assert tr("nav.history").isascii()
 
 
 def test_theme_choice_survives_a_restart(qtbot, tmp_path: Path) -> None:
@@ -210,7 +209,7 @@ def test_theme_choice_survives_a_restart(qtbot, tmp_path: Path) -> None:
     try:
         app = QApplication.instance()
         assert app is not None
-        assert app.palette().window().color().name().upper() == "#101619"
+        assert app.palette().window().color().name().upper() == "#0B1020"
     finally:
         window2.shutdown()
 

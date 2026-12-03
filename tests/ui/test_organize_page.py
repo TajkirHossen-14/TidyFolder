@@ -8,13 +8,11 @@ import pytest
 from PySide6.QtWidgets import QMessageBox
 from ui_helpers import make_settings_folder
 
-from tidyfolder.ui.i18n import set_language
 from tidyfolder.ui.pages.organize_page import OrganizePage
 
 
 @pytest.fixture(autouse=True)
 def english(monkeypatch) -> None:
-    set_language("en")
     monkeypatch.setattr(QMessageBox, "warning", staticmethod(lambda *args, **kwargs: QMessageBox.StandardButton.Ok))
     monkeypatch.setattr(QMessageBox, "critical", staticmethod(lambda *args, **kwargs: QMessageBox.StandardButton.Ok))
     monkeypatch.setattr(QMessageBox, "information", staticmethod(lambda *args, **kwargs: QMessageBox.StandardButton.Ok))

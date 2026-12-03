@@ -91,7 +91,6 @@ class Settings:
     """Every persisted user preference, with safe defaults."""
 
     schema_version: int = SCHEMA_VERSION
-    language: str = "system"
     theme: str = "system"
     mode: OrganizeMode = OrganizeMode.BY_TYPE
     conflict_policy: ConflictPolicy = ConflictPolicy.RENAME
@@ -118,8 +117,7 @@ class Settings:
     def to_dict(self) -> dict[str, Any]:
         return {
             "schema_version": self.schema_version,
-            "language": self.language,
-            "theme": self.theme,
+                "theme": self.theme,
             "mode": self.mode.value,
             "conflict_policy": self.conflict_policy.value,
             "include_subfolders": self.include_subfolders,
@@ -157,7 +155,6 @@ class Settings:
         if not isinstance(data, dict):
             return settings
         settings.schema_version = _coerce_int(data.get("schema_version"), SCHEMA_VERSION, 1, SCHEMA_VERSION)
-        settings.language = _coerce_choice(data.get("language"), "system", {"system", "en", "bn"})
         settings.theme = _coerce_choice(data.get("theme"), "system", {"system", "light", "dark"})
         mode_value = _coerce_choice(data.get("mode"), settings.mode.value, {item.value for item in OrganizeMode})
         settings.mode = OrganizeMode(mode_value)

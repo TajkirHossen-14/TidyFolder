@@ -85,7 +85,7 @@ def test_network_drive_warns(tmp_path: Path, monkeypatch) -> None:
 def test_non_dict_json_uses_defaults(tmp_path: Path) -> None:
     path = tmp_path / "settings.json"
     path.write_text("[1, 2, 3]", encoding="utf-8")
-    assert load_settings(path).language == "system"
+    assert load_settings(path).theme == "system"
 
 
 def test_save_creates_parent_folders(tmp_path: Path) -> None:

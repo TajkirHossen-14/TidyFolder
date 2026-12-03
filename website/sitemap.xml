@@ -1,24 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>https://tajkirhossen-14.github.io/TidyFolder/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tajkirhossen-14.github.io/TidyFolder/"/>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://tajkirhossen-14.github.io/TidyFolder/bn/"/>
-  </url>
-  <url>
-    <loc>https://tajkirhossen-14.github.io/TidyFolder/download/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tajkirhossen-14.github.io/TidyFolder/download/"/>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://tajkirhossen-14.github.io/TidyFolder/bn/download/"/>
-  </url>
-  <url>
-    <loc>https://tajkirhossen-14.github.io/TidyFolder/bn/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tajkirhossen-14.github.io/TidyFolder/"/>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://tajkirhossen-14.github.io/TidyFolder/bn/"/>
-  </url>
-  <url>
-    <loc>https://tajkirhossen-14.github.io/TidyFolder/bn/download/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tajkirhossen-14.github.io/TidyFolder/download/"/>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://tajkirhossen-14.github.io/TidyFolder/bn/download/"/>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url>
+<loc>https://tajkirhossen-14.github.io/TidyFolder/</loc>
+</url>
+<url>
+<loc>https://tajkirhossen-14.github.io/TidyFolder/download/</loc>
+</url>
 </urlset>

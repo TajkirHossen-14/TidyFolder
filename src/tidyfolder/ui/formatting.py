@@ -26,7 +26,8 @@ def human_size(size: int) -> str:
 
 def format_timestamp_ns(value: int) -> str:
     try:
-        return datetime.fromtimestamp(value / 1_000_000_000).strftime("%Y-%m-%d %H:%M")
+        moment = datetime.fromtimestamp(value / 1_000_000_000)
+        return moment.strftime("%Y-%m-%d %H:%M") if moment.year != datetime.now().year else moment.strftime("%b %d, %H:%M")
     except (OSError, OverflowError, ValueError):
         return ""
 
@@ -35,9 +36,10 @@ def format_datetime(value: datetime | None) -> str:
     if value is None:
         return ""
     try:
-        return value.astimezone().strftime("%Y-%m-%d %H:%M")
+        moment = value.astimezone()
     except (OSError, OverflowError, ValueError):
-        return value.strftime("%Y-%m-%d %H:%M")
+        moment = value
+    return moment.strftime("%Y-%m-%d %H:%M") if moment.year != datetime.now().year else moment.strftime("%b %d, %H:%M")
 
 
 MODE_VALUES = frozenset({"by_type", "by_date", "by_type_then_date", "by_extension"})
@@ -54,7 +56,7 @@ def mode_choices_localized() -> list[tuple[OrganizeMode, str]]:
 
 
 def update_mode_combo(combo: QComboBox) -> None:
-    """Refresh mode labels in place after a language change."""
+    """Refresh the mode labels in place."""
     for index in range(combo.count()):
         data = combo.itemData(index)
         if isinstance(data, str) and data in MODE_VALUES:

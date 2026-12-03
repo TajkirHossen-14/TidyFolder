@@ -265,11 +265,16 @@ def prune_journals(
 ) -> list[Path]:
     """Delete old journals (never user files); returns the removed paths."""
     reference = now or datetime.now(UTC)
+    if reference.tzinfo is None:
+        reference = reference.replace(tzinfo=UTC)
     cutoff = reference - timedelta(days=max_days)
     removed: list[Path] = []
     summaries = iter_summaries(journal_dir)
     for position, summary in enumerate(summaries):
-        too_old = summary.started_at is not None and summary.started_at < cutoff
+        started = summary.started_at
+        if started is not None and started.tzinfo is None:
+            started = started.replace(tzinfo=UTC)
+        too_old = started is not None and started < cutoff
         too_many = position >= max(1, max_runs)
         if not (too_old or too_many):
             continue

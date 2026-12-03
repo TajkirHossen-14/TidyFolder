@@ -38,7 +38,6 @@ from tidyfolder.core.models import (  # noqa: E402
     WatchFolder,
 )
 from tidyfolder.core.settings import Settings, default_rules, save_settings  # noqa: E402
-from tidyfolder.ui.i18n import set_language  # noqa: E402
 from tidyfolder.ui.main_window import MainWindow  # noqa: E402
 
 OUT = ROOT / "website" / "assets" / "screenshots"
@@ -175,9 +174,8 @@ def grab(window: MainWindow, name: str) -> None:
     print(f"wrote {png.relative_to(ROOT)} and {webp.relative_to(ROOT)}")
 
 
-def build_window(app: QApplication, data_dir: Path, theme: str, language: str) -> MainWindow:
+def build_window(app: QApplication, data_dir: Path, theme: str) -> MainWindow:
     settings = Settings(
-        language=language,
         theme=theme,
         recent_folders=[str(data_dir / "Downloads")],
         watch_folders=demo_folders(data_dir),
@@ -185,7 +183,6 @@ def build_window(app: QApplication, data_dir: Path, theme: str, language: str) -
     )
     settings_path = data_dir / "settings.json"
     save_settings(settings_path, settings)
-    set_language(language)
     window = MainWindow(settings, settings_path, data_dir)
     window.resize(WIDTH, HEIGHT)
     window.show()
@@ -201,17 +198,16 @@ def demo_duplicates(data_dir: Path) -> DuplicateScanResult:
     return DuplicateScanResult(groups=groups, examined=sum(len(g.files) for g in groups), hashed=len(groups))
 
 
-def shoot(app: QApplication, data_dir: Path, theme: str, language: str) -> None:
+def shoot(app: QApplication, data_dir: Path, theme: str) -> None:
     root = seed_folders(data_dir)
-    suffix = "" if language == "en" else f"-{language}"
-    window = build_window(app, data_dir, theme, language)
+    window = build_window(app, data_dir, theme)
     organize = window.organize_page
-    grab(window, f"empty-{theme}{suffix}")
+    grab(window, f"empty-{theme}")
     organize.folder_combo.setEditText(str(root))
     organize._scan_done(build_plan(root))
     app.processEvents()
-    grab(window, f"organize-{theme}{suffix}")
-    if theme == "light" and language == "en":
+    grab(window, f"organize-{theme}")
+    if theme == "light":
         window._switch_page(1)
         app.processEvents()
         grab(window, "watch")
@@ -238,8 +234,7 @@ def main() -> int:
     workdir = ROOT / "build-shots" / "demo"
     shutil.rmtree(workdir, ignore_errors=True)
     for theme in ("light", "dark"):
-        for language in ("en", "bn"):
-            shoot(app, workdir / theme / language, theme, language)
+        shoot(app, workdir / theme, theme)
     print(f"demo data kept in {workdir}")
     return 0
 

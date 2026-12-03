@@ -6,16 +6,14 @@ The landing and download site for TidyFolder is a small static site in [`website
 
 | Path | Purpose |
 | --- | --- |
-| `website/index.html` | English landing page |
-| `website/bn/index.html` | Bangla landing page |
-| `website/download/index.html` | English download, install and verification guide |
-| `website/bn/download/index.html` | Bangla download, install and verification guide |
-| `website/404.html` | Bilingual-light not-found page |
+| `website/index.html` | Landing page |
+| `website/download/index.html` | Download, install and verification guide |
+| `website/404.html` | Not-found page |
 | `website/assets/data/release.json` | Version, release date, asset name, sizes and SHA-256 values |
-| `website/assets/screenshots/` | Real screenshots produced from the packaged application |
+| `website/assets/screenshots/` | Real screenshots produced from the application |
 | `website/downloads/` | Generated local copy of the ZIP and its `.sha256` (gitignored); the Pages workflow fetches the same release assets during deploy |
 
-Canonical and `hreflang` URLs use the project location `https://tajkirhossen-14.github.io/TidyFolder/` and point to the repository `https://github.com/TajkirHossen-14/TidyFolder`. Update those URLs, `website/sitemap.xml`, `website/robots.txt` and the JSON-LD in both landing pages if the repository owner or Pages domain changes.
+Canonical URLs use the project location `https://tajkirhossen-14.github.io/TidyFolder/` and point to the repository `https://github.com/TajkirHossen-14/TidyFolder`. Update those URLs, `website/sitemap.xml`, `website/robots.txt` and the JSON-LD on the landing page if the repository owner or Pages domain changes.
 
 ## Local preview
 
@@ -34,9 +32,9 @@ Then open `http://127.0.0.1:8765/index.html`. Opening `website/index.html` from 
 .\.venv\Scripts\python scripts\make_screenshots.py
 ```
 
-`tools/check_website.py` uses only the standard library. It checks that all five pages exist, every local link and image resolves, no third-party or root-absolute asset is referenced, images have dimensions and alt text, the English and Bangla pages mirror each other with reciprocal `hreflang` links, the theme token pairs reach WCAG AA 4.5:1 contrast, the unsigned-build and SHA-256 disclosures are present, `release.json` carries a real launcher hash with `signed: false`, both download pages offer the site-hosted ZIP and checksum, `website/downloads/` matches the size and SHA-256 in `release.json`, and `sitemap.xml`/`robots.txt` cover every public page.
+`tools/check_website.py` uses only the standard library. It checks that all three pages exist, every local link and image resolves, no third-party or root-absolute asset is referenced, images have dimensions and alt text, every page is English-only with no leftover language switch, hreflang pair or Bengali text, the theme token pairs reach WCAG AA 4.5:1 contrast, the unsigned-build and SHA-256 disclosures are present, `release.json` carries a real launcher hash with `signed: false`, the download page offers the site-hosted ZIP and checksum, `website/downloads/` matches the size and SHA-256 in `release.json`, and `sitemap.xml`/`robots.txt` cover every public page.
 
-`scripts/make_screenshots.py` launches the packaged `dist\TidyFolder\TidyFolder.exe` offscreen against a demo folder and writes both PNG and WebP versions. It never fabricates a screenshot; rerun it after a UI change so the gallery matches the application.
+`scripts/make_screenshots.py` drives the real `MainWindow` offscreen against a demo folder and writes both PNG and WebP versions. It never fabricates a screenshot; rerun it after a UI change so the gallery matches the application.
 
 ## Deploying to GitHub Pages
 
@@ -66,9 +64,8 @@ The download button uses a relative link into `website/downloads/`, so it works 
 ## Constraints and accessibility
 
 - All asset URLs are relative. Never add a path beginning with `/assets/...`; the site must keep working under the `/TidyFolder/` project path.
-- The only inline script is the `application/ld+json` block on the two landing pages. All behaviour lives in `assets/js/site.js`.
+- The only inline script is the `application/ld+json` block on the landing page. All behaviour lives in `assets/js/site.js`.
 - The theme toggle and copy buttons are progressive enhancement. Reading, navigation, downloads, the FAQ and the SHA-256 text all work with JavaScript disabled.
-- Below 900 px the header collapses to a native `<details>` drawer. It carries the page links with icons plus the theme toggle and language switch, so the mobile header only needs the brand, the menu and no duplicate controls. The draw-in is CSS; JavaScript only closes the drawer on outside click, Escape or link selection and adds the matching close animation.
+- Below 900 px the header collapses to a native `<details>` drawer. It carries the page links with icons plus the theme toggle, so the mobile header only needs the brand, the menu and no duplicate controls. The draw-in is CSS; JavaScript only closes the drawer on outside click, Escape or link selection and adds the matching close animation.
 - A meta Content-Security-Policy is used because GitHub Pages cannot set response headers. It allows the page's own CSS, JS and images and blocks external connections.
-- The Bangla pages are complete translations, not placeholders. Keep the two languages in sync, including `hreflang` and the language switch.
-- Do not add analytics, cookies, iframes, chat widgets or remote screenshots. Typography is self-hosted from `assets/fonts/` (Manrope for Latin, Hind Siliguri for Bangla, both SIL OFL 1.1); do not switch to Google Fonts or any other font CDN. The app's offline promise is repeated on the site, so the site itself must also make no third-party requests.
+- Do not add analytics, cookies, iframes, chat widgets or remote screenshots. Typography is self-hosted from `assets/fonts/` (Manrope, SIL OFL 1.1); do not switch to Google Fonts or any other font CDN. The app's offline promise is repeated on the site, so the site itself must also make no third-party requests.

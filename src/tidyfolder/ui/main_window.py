@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 
-from PySide6.QtCore import QByteArray, QLocale, Qt
+from PySide6.QtCore import QByteArray, QSize, Qt
 from PySide6.QtGui import QAction, QCloseEvent, QIcon, QKeySequence
 from PySide6.QtWidgets import (
     QApplication,
@@ -28,13 +28,14 @@ from tidyfolder.constants import APP_NAME
 from tidyfolder.core.journal import recover_interrupted
 from tidyfolder.core.settings import Settings, save_settings
 from tidyfolder.services import autostart
-from tidyfolder.ui.i18n import language_for_system, set_language, tr
+from tidyfolder.ui.i18n import tr
+from tidyfolder.ui.icons import nav_icon
 from tidyfolder.ui.pages.duplicates_page import DuplicatesPage
 from tidyfolder.ui.pages.history_page import HistoryPage
 from tidyfolder.ui.pages.organize_page import OrganizePage
 from tidyfolder.ui.pages.settings_page import SettingsPage
 from tidyfolder.ui.pages.watch_page import WatchPage
-from tidyfolder.ui.theme import apply_theme
+from tidyfolder.ui.theme import DARK, LIGHT, apply_theme
 from tidyfolder.ui.watch_controller import WatchController
 
 LOGGER = logging.getLogger(__name__)
@@ -53,7 +54,7 @@ class MainWindow(QMainWindow):
         self._autostart_setting = settings.start_with_system
         self._icon = QIcon(str(Path(__file__).resolve().parents[1] / "assets" / "icon.png"))
         self.setWindowIcon(self._icon)
-        self.setMinimumSize(1000, 660)
+        self.setMinimumSize(1080, 680)
         self._build()
         self._create_menus()
         self._create_tray()
@@ -61,7 +62,6 @@ class MainWindow(QMainWindow):
         self._connect_watch()
         self._recover_history()
         self.retranslate()
-        self._apply_language()
         self._apply_theme()
         self._start_watcher_if_needed()
 
@@ -104,22 +104,21 @@ class MainWindow(QMainWindow):
         self.settings_page.activity.connect(self._set_status)
         self.settings_page.defaults_changed.connect(self._defaults_changed)
         self.settings_page.rules_changed.connect(self._rules_changed)
-        self.settings_page.language_changed.connect(self._language_changed)
         self.settings_page.theme_changed.connect(self._theme_changed)
         self.watch_page.folders_changed.connect(self._watch_folders_changed)
 
     def _build_sidebar(self) -> QFrame:
         sidebar = QFrame()
         sidebar.setObjectName("Sidebar")
-        sidebar.setFixedWidth(236)
+        sidebar.setFixedWidth(280)
         layout = QVBoxLayout(sidebar)
-        layout.setContentsMargins(16, 18, 16, 16)
-        layout.setSpacing(6)
+        layout.setContentsMargins(18, 22, 18, 18)
+        layout.setSpacing(5)
         brand = QHBoxLayout()
         brand.setSpacing(10)
         self.brand_icon = QLabel()
-        self.brand_icon.setPixmap(self._icon.pixmap(34, 34))
-        self.brand_icon.setFixedSize(36, 36)
+        self.brand_icon.setPixmap(self._icon.pixmap(38, 38))
+        self.brand_icon.setFixedSize(40, 40)
         brand_text = QVBoxLayout()
         brand_text.setSpacing(0)
         self.brand_name = QLabel(APP_NAME)
@@ -132,7 +131,7 @@ class MainWindow(QMainWindow):
         brand.addWidget(self.brand_icon)
         brand.addLayout(brand_text, 1)
         layout.addLayout(brand)
-        layout.addSpacing(20)
+        layout.addSpacing(24)
 
         self.nav_group = QButtonGroup(self)
         self.nav_group.setExclusive(True)
@@ -142,6 +141,7 @@ class MainWindow(QMainWindow):
             button.setObjectName("NavButton")
             button.setCheckable(True)
             button.setCursor(Qt.CursorShape.PointingHandCursor)
+            button.setIconSize(QSize(20, 20))
             button.clicked.connect(lambda _checked=False, page=index: self._switch_page(page))
             button.setShortcut(QKeySequence(f"Ctrl+{index + 1}"))
             self.nav_group.addButton(button, index)
@@ -149,12 +149,20 @@ class MainWindow(QMainWindow):
             layout.addWidget(button)
         self.nav_buttons[0].setChecked(True)
         layout.addStretch(1)
+        status_row = QHBoxLayout()
+        status_row.setSpacing(7)
+        status_row.setContentsMargins(2, 0, 0, 0)
+        self.offline_dot = QLabel()
+        self.offline_dot.setObjectName("StatusDot")
+        self.offline_dot.setFixedSize(8, 8)
         self.offline_label = QLabel()
-        self.offline_label.setObjectName("BrandTag")
+        self.offline_label.setObjectName("SidebarStatus")
         self.offline_label.setWordWrap(True)
+        status_row.addWidget(self.offline_dot, 0, Qt.AlignmentFlag.AlignVCenter)
+        status_row.addWidget(self.offline_label, 1)
         self.version_label = QLabel()
-        self.version_label.setObjectName("BrandTag")
-        layout.addWidget(self.offline_label)
+        self.version_label.setObjectName("SidebarMeta")
+        layout.addLayout(status_row)
         layout.addWidget(self.version_label)
         return sidebar
 
@@ -287,25 +295,20 @@ class MainWindow(QMainWindow):
         if not self.status_label.text():
             self.status_label.setText(tr("status.ready"))
 
-    def _apply_language(self, code: str | None = None) -> None:
-        if code is not None:
-            code = code
-        elif self.settings.language in ("en", "bn"):
-            code = self.settings.language
-        else:
-            bengali = QLocale.system().language() == QLocale.Language.Bengali
-            code = language_for_system(bengali)
-        set_language(code)
-        self.retranslate()
-
-    def _language_changed(self, code: str) -> None:
-        self.settings.language = code
-        self._apply_language(code)
-
     def _apply_theme(self) -> None:
         app = QApplication.instance()
         if isinstance(app, QApplication):
-            apply_theme(app, self.settings.theme)
+            resolved = apply_theme(app, self.settings.theme)
+            self._nav_colors = DARK if resolved == "dark" else LIGHT
+            self._update_nav_icons()
+            self.organize_page.apply_colors(self._nav_colors)
+
+    def _update_nav_icons(self) -> None:
+        colors = getattr(self, "_nav_colors", LIGHT)
+        kinds = ("organize", "watch", "duplicates", "history", "settings")
+        for button, kind in zip(self.nav_buttons, kinds, strict=True):
+            color = colors.accent_text if button.isChecked() else colors.muted
+            button.setIcon(nav_icon(kind, color))
 
     def _theme_changed(self, mode: str) -> None:
         self.settings.theme = mode
@@ -368,6 +371,7 @@ class MainWindow(QMainWindow):
             return
         self.stack.setCurrentIndex(index)
         self.nav_buttons[index].setChecked(True)
+        self._update_nav_icons()
         if index == 3:
             self.history_page.refresh()
         elif index == 1:

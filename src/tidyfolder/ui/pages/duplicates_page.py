@@ -19,6 +19,7 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QProgressBar,
     QPushButton,
+    QSizePolicy,
     QTreeWidget,
     QTreeWidgetItem,
     QVBoxLayout,
@@ -62,8 +63,8 @@ class DuplicatesPage(QWidget):
 
     def _build(self) -> None:
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(28, 22, 28, 20)
-        outer.setSpacing(14)
+        outer.setContentsMargins(32, 26, 32, 22)
+        outer.setSpacing(16)
 
         header = QHBoxLayout()
         header_text = QVBoxLayout()
@@ -72,6 +73,8 @@ class DuplicatesPage(QWidget):
         self.subtitle_label = QLabel()
         self.subtitle_label.setObjectName("PageSubtitle")
         self.subtitle_label.setWordWrap(True)
+        self.subtitle_label.setFixedWidth(500)
+        self.subtitle_label.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Preferred)
         header_text.addWidget(self.title_label)
         header_text.addWidget(self.subtitle_label)
         header.addLayout(header_text)
@@ -115,14 +118,15 @@ class DuplicatesPage(QWidget):
         self.strategy_combo.currentIndexChanged.connect(self._strategy_changed)
         self.keep_hint = QLabel()
         self.keep_hint.setObjectName("Hint")
+        self.keep_hint.setWordWrap(True)
+        self.keep_hint.setMinimumWidth(0)
         self.cancel_button = QPushButton()
         self.cancel_button.setProperty("role", "ghost")
         self.cancel_button.clicked.connect(self.cancel_work)
         self.cancel_button.hide()
         options_row.addWidget(self.strategy_label)
         options_row.addWidget(self.strategy_combo)
-        options_row.addWidget(self.keep_hint)
-        options_row.addStretch(1)
+        options_row.addWidget(self.keep_hint, 1)
         options_row.addWidget(self.cancel_button)
         card_layout.addLayout(options_row)
         outer.addWidget(card)
@@ -159,17 +163,20 @@ class DuplicatesPage(QWidget):
         self.tree.header().setSectionResizeMode(1, QHeaderView.ResizeMode.Fixed)
         self.tree.header().setSectionResizeMode(2, QHeaderView.ResizeMode.Fixed)
         self.tree.header().setSectionResizeMode(3, QHeaderView.ResizeMode.Interactive)
-        self.tree.setColumnWidth(1, 90)
-        self.tree.setColumnWidth(2, 90)
-        self.tree.setColumnWidth(3, 330)
+        self.tree.setColumnWidth(1, 80)
+        self.tree.setColumnWidth(2, 80)
+        self.tree.setColumnWidth(3, 300)
         self.tree.itemChanged.connect(self._item_changed)
         self.tree.hide()
         outer.addWidget(self.tree, 1)
 
-        footer = QHBoxLayout()
+        footer = QVBoxLayout()
+        footer.setSpacing(10)
         self.note_label = QLabel()
         self.note_label.setObjectName("Hint")
         self.note_label.setWordWrap(True)
+        actions = QHBoxLayout()
+        actions.setSpacing(7)
         self.recycle_button = QPushButton()
         self.recycle_button.setProperty("role", "danger")
         self.recycle_button.clicked.connect(self.recycle_selected)
@@ -180,10 +187,14 @@ class DuplicatesPage(QWidget):
         self.select_button.clicked.connect(self._select_duplicates)
         self.select_button.setEnabled(False)
         self.move_button.setEnabled(False)
-        footer.addWidget(self.note_label, 1)
-        footer.addWidget(self.select_button)
-        footer.addWidget(self.move_button)
-        footer.addWidget(self.recycle_button)
+        for button in (self.select_button, self.move_button, self.recycle_button):
+            button.setMinimumHeight(38)
+        footer.addWidget(self.note_label)
+        actions.addStretch(1)
+        actions.addWidget(self.select_button)
+        actions.addWidget(self.move_button)
+        actions.addWidget(self.recycle_button)
+        footer.addLayout(actions)
         outer.addLayout(footer)
 
     def retranslate(self) -> None:

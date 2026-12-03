@@ -16,14 +16,13 @@ from tidyfolder.core.models import OrganizeMode, WatchFolder
 from tidyfolder.core.planner import build_plan
 from tidyfolder.core.scanner import ScanOptions, scan
 from tidyfolder.services.watcher import WatchService
-from tidyfolder.ui.i18n import EN, set_language
+from tidyfolder.ui.i18n import EN
 from tidyfolder.ui.pages.history_page import HistoryPage
 from tidyfolder.ui.watch_controller import WatchController
 
 
 @pytest.fixture(autouse=True)
 def quiet_dialogs(monkeypatch) -> None:
-    set_language("en")
     for name in ("warning", "critical", "information"):
         monkeypatch.setattr(
             QMessageBox, name, staticmethod(lambda *args, **kwargs: QMessageBox.StandardButton.Ok)

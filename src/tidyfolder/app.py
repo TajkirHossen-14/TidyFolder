@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 from types import TracebackType
 
-from PySide6.QtCore import QLocale, QStandardPaths
+from PySide6.QtCore import QStandardPaths
 from PySide6.QtGui import QIcon
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
 from PySide6.QtWidgets import QApplication, QMessageBox
@@ -18,7 +18,7 @@ from tidyfolder import __version__
 from tidyfolder.constants import APP_ID, APP_NAME, ORG_NAME
 from tidyfolder.core.paths import ensure_data_dirs, log_dir, resolve_data_dir, settings_path
 from tidyfolder.core.settings import load_settings
-from tidyfolder.ui.i18n import set_language, tr
+from tidyfolder.ui.i18n import tr
 from tidyfolder.ui.main_window import MainWindow
 
 LOGGER = logging.getLogger(__name__)
@@ -128,10 +128,6 @@ def main(argv: list[str] | None = None) -> int:
     LOGGER.info("Starting %s %s with data in %s", APP_NAME, __version__, data_dir)
 
     settings = load_settings(settings_path(data_dir))
-    if settings.language == "system":
-        set_language("bn" if QLocale.system().language() == QLocale.Language.Bengali else "en")
-    else:
-        set_language(settings.language)
 
     window = MainWindow(settings, settings_path(data_dir), data_dir)
     _install_excepthook()

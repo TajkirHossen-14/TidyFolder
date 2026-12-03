@@ -59,7 +59,7 @@ Stop-Process -Id $p.Id -Force
 Then run it normally and check:
 
 1. The window opens with the sidebar and the Organize page.
-2. `Ctrl+1`..`Ctrl+5` switch pages; the language and theme changes survive a restart.
+2. `Ctrl+1`..`Ctrl+5` switch pages; the theme change survives a restart.
 3. Scanning a scratch folder shows a preview, and nothing moves until **Organize now**.
 4. **Undo** restores the files; **History** lists the run.
 5. Closing the window hides it to the tray; **Quit** from the tray or File menu exits.

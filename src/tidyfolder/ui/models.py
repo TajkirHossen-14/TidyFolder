@@ -4,11 +4,35 @@ from __future__ import annotations
 
 from PySide6.QtCore import QAbstractTableModel, QModelIndex, QPersistentModelIndex, Qt, Signal
 from PySide6.QtGui import QColor, QFont
+from PySide6.QtWidgets import QApplication
 
 from tidyfolder.core.journal import RunSummary
 from tidyfolder.core.models import ItemStatus, Plan, PlanItem
 from tidyfolder.ui.formatting import format_datetime, format_timestamp_ns, human_size, mode_label
 from tidyfolder.ui.i18n import tr, translate_reason
+
+
+def _status_color(status: str) -> QColor:
+    """Return the theme colour used for a run status label."""
+    colors = getattr(QApplication.instance(), "tidyfolder_colors", None)
+    if colors is not None:
+        mapping = {
+            "completed": getattr(colors, "success", None),
+            "failed": getattr(colors, "danger", None),
+            "cancelled": getattr(colors, "warning", None),
+            "interrupted": getattr(colors, "warning", None),
+        }
+        value = mapping.get(status) or getattr(colors, "muted", None)
+        if value:
+            return QColor(value)
+    return QColor(
+        {
+            "completed": "#047857",
+            "failed": "#B42318",
+            "cancelled": "#B54708",
+            "interrupted": "#B54708",
+        }.get(status, "#64748B")
+    )
 
 
 class PlanTableModel(QAbstractTableModel):
@@ -100,7 +124,7 @@ class PlanTableModel(QAbstractTableModel):
         if role == Qt.ItemDataRole.TextAlignmentRole and column == 3:
             return int(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
         if role == Qt.ItemDataRole.ForegroundRole and item.status is ItemStatus.SKIPPED:
-            return QColor("#879693")
+            return QApplication.palette().placeholderText().color()
         if role == Qt.ItemDataRole.FontRole and column == 1:
             font = QFont()
             font.setWeight(QFont.Weight.DemiBold)
@@ -195,8 +219,8 @@ class HistoryTableModel(QAbstractTableModel):
             return int(Qt.AlignmentFlag.AlignCenter)
         if role == Qt.ItemDataRole.ForegroundRole and column == 3:
             if summary.undone:
-                return QColor("#7A8A87")
-            return QColor({"completed": "#15805A", "failed": "#C23B32", "cancelled": "#B07A16", "interrupted": "#B07A16"}.get(summary.status, "#5B6B69"))
+                return QApplication.palette().placeholderText().color()
+            return _status_color(summary.status)
         if role == Qt.ItemDataRole.ToolTipRole:
             lines = [str(summary.path)]
             if summary.failures:

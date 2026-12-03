@@ -151,8 +151,6 @@ def check_pages(root: Path) -> dict[str, Page]:
     expected = {
         "index.html",
         "download/index.html",
-        "bn/index.html",
-        "bn/download/index.html",
         "404.html",
     }
     found = {path.relative_to(root).as_posix() for path in files}
@@ -181,7 +179,7 @@ def check_pages(root: Path) -> dict[str, Page]:
             if not parser.og.get("og:image"):
                 fail(f"{path.name}: OG image is missing")
             relative = path.relative_to(root).as_posix()
-            if relative in ("index.html", "bn/index.html") and not parser.jsonld:
+            if relative == "index.html" and not parser.jsonld:
                 fail(f"{relative}: JSON-LD block is missing")
         if len(parser.ids) != len(set(parser.ids)):
             duplicates = sorted({item for item in parser.ids if parser.ids.count(item) > 1})
@@ -278,28 +276,32 @@ def check_images(root: Path, pages: dict[str, Page]) -> None:
         ok("images have dimensions and meaningful alt text")
 
 
-def check_bilingual(pages: dict[str, Page]) -> None:
-    pairs = [("index.html", "bn/index.html"), ("download/index.html", "bn/download/index.html")]
-    for english, bengali in pairs:
-        if english not in pages or bengali not in pages:
+def check_english_only(root: Path, pages: dict[str, Page]) -> None:
+    problems: list[str] = []
+    if (root / "bn").exists():
+        problems.append("bn/: the Bengali language tree is still published")
+    for relative, page in pages.items():
+        if page.lang != "en":
+            problems.append(f"{relative}: <html lang> must be 'en', found {page.lang!r}")
+        if page.alternates:
+            problems.append(f"{relative}: hreflang alternates are no longer used")
+    suffix = {".html", ".css", ".js", ".json", ".xml", ".txt"}
+    for path in root.rglob("*"):
+        if not path.is_file() or path.suffix.lower() not in suffix:
             continue
-        en, bn = pages[english], pages[bengali]
-        if en.lang != "en" or bn.lang != "bn":
-            fail(f"language attributes are wrong for {english} / {bengali}")
-        if set(en.sections) != set(bn.sections):
-            fail(f"section ids differ between {english} and {bengali}")
-        if len(en.images) != len(bn.images):
-            fail(f"image count differs between {english} and {bengali}")
-        if len(en.headings) != len(bn.headings):
-            fail(f"heading count differs between {english} and {bengali}")
-        en_alt = dict(en.alternates)
-        bn_alt = dict(bn.alternates)
-        if "en" not in en_alt or "bn" not in en_alt or "x-default" not in en_alt:
-            fail(f"{english}: hreflang set is incomplete")
-        if en_alt.get("bn") != bn.canonical or bn_alt.get("en") != en.canonical:
-            fail(f"hreflang targets do not match the canonical URLs ({english})")
-    if not [item for item in FAIL if "differs" in item or "hreflang" in item]:
-        ok("bilingual pages mirror structure and hreflang")
+        text = path.read_text(encoding="utf-8")
+        if re.search("[\\u0980-\\u09FF]", text):
+            problems.append(f"{path.relative_to(root).as_posix()}: contains Bengali text")
+        if "lang-menu" in text or "hreflang" in text:
+            problems.append(f"{path.relative_to(root).as_posix()}: still references a language switch")
+    for path in root.rglob("*"):
+        if path.is_file() and any(token in path.name.lower() for token in ("bengali", "-bn.", "siliguri")):
+            problems.append(f"{path.relative_to(root).as_posix()}: Bengali-only asset")
+    if problems:
+        for item in problems:
+            fail(item)
+    else:
+        ok("every page is English-only, with no language switch left behind")
 
 
 def relative_luminance(colour: str) -> float:
@@ -358,12 +360,12 @@ def check_contrast(root: Path) -> None:
 
 def check_honesty(root: Path) -> None:
     problems: list[str] = []
-    for relative in ("download/index.html", "bn/download/index.html"):
+    for relative in ("download/index.html",):
         text = (root / relative).read_text(encoding="utf-8")
         lowered = text.lower()
         if "sha-256" not in lowered:
             problems.append(f"{relative}: SHA-256 verification is not explained")
-        if not any(word in lowered for word in ("unsigned", "not code-signed", "আনসাইনড", "কোড সাইন নেই")):
+        if not any(word in lowered for word in ("unsigned", "not code-signed")):
             problems.append(f"{relative}: unsigned build is not disclosed")
         if "releases/latest" not in text:
             problems.append(f"{relative}: no link to published releases")
@@ -371,13 +373,13 @@ def check_honesty(root: Path) -> None:
             problems.append(f"{relative}: no site-hosted ZIP download")
         if "TidyFolder-windows-x64.zip.sha256" not in text:
             problems.append(f"{relative}: no checksum file download")
-        if "do not bypass" not in lowered and "এড়িয়ে যাবেন না" not in text:
+        if "do not bypass" not in lowered:
             problems.append(f"{relative}: missing safe SmartScreen guidance")
-    for relative in ("index.html", "bn/index.html"):
+    for relative in ("index.html",):
         text = (root / relative).read_text(encoding="utf-8")
         if "SmartScreen" not in text:
             problems.append(f"{relative}: landing page hides the SmartScreen caveat")
-    for relative in ("index.html", "bn/index.html"):
+    for relative in ("index.html",):
         text = (root / relative).read_text(encoding="utf-8")
         if re.search(r"trusted by \d|loved by \d|\d+[km]?\+? (users|downloads)|testimonial", text, re.I):
             problems.append(f"{relative}: contains an unverifiable popularity claim")
@@ -448,7 +450,7 @@ def check_release_json(root: Path) -> None:
 
 def check_sitemap(root: Path) -> None:
     sitemap = (root / "sitemap.xml").read_text(encoding="utf-8")
-    for page in ("/", "/download/", "/bn/", "/bn/download/"):
+    for page in ("/", "/download/"):
         if f"https://tajkirhossen-14.github.io/TidyFolder{page}" not in sitemap:
             fail(f"sitemap is missing {page}")
     if "sitemap.xml" not in (root / "robots.txt").read_text(encoding="utf-8"):
@@ -470,7 +472,7 @@ def main() -> int:
     check_links(root, pages)
     check_third_party(root, pages)
     check_images(root, pages)
-    check_bilingual(pages)
+    check_english_only(root, pages)
     check_contrast(root)
     check_honesty(root)
     check_release_json(root)
