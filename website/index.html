@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TidyFolder – A calm, offline file organizer for Windows</title>
+  <meta name="description" content="TidyFolder sorts a folder into clear categories with a preview first, no overwrites and one-click undo. Free, open source and completely offline for Windows 10 and 11.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tajkirhossen-14.github.io/TidyFolder/">
+  <link rel="alternate" hreflang="en" href="https://tajkirhossen-14.github.io/TidyFolder/">
+  <link rel="alternate" hreflang="bn" href="https://tajkirhossen-14.github.io/TidyFolder/bn/">
+  <link rel="alternate" hreflang="x-default" href="https://tajkirhossen-14.github.io/TidyFolder/">
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TidyFolder">
+  <meta property="og:title" content="TidyFolder – A calmer home for every file">
+  <meta property="og:description" content="Preview every move before it happens. No account, no cloud, no telemetry. Free and open source for Windows.">
+  <meta property="og:url" content="https://tajkirhossen-14.github.io/TidyFolder/">
+  <meta property="og:image" content="https://tajkirhossen-14.github.io/TidyFolder/assets/screenshots/organize-light.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="873">
+  <meta property="og:image:alt" content="The TidyFolder Organize page showing a preview of files and their destinations.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="bn_BD">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TidyFolder – A calmer home for every file">
+  <meta name="twitter:description" content="A preview-first, offline file organizer for Windows with one-click undo.">
+  <meta name="twitter:image" content="https://tajkirhossen-14.github.io/TidyFolder/assets/screenshots/organize-light.png">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon.png">
+  <link rel="manifest" href="assets/site.webmanifest">
+  <link rel="preload" href="assets/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hind-siliguri-bengali-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TidyFolder",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows 10, Windows 11",
+    "softwareVersion": "1.0.0",
+    "description": "A preview-first, offline file organizer for Windows with journals, undo, watch folders and duplicate detection.",
+    "url": "https://tajkirhossen-14.github.io/TidyFolder/",
+    "downloadUrl": "https://github.com/TajkirHossen-14/TidyFolder/releases/latest",
+    "codeRepository": "https://github.com/TajkirHossen-14/TidyFolder",
+    "license": "https://github.com/TajkirHossen-14/TidyFolder/blob/main/LICENSE",
+    "screenshot": "https://tajkirhossen-14.github.io/TidyFolder/assets/screenshots/organize-light.png",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="TidyFolder home">
+        <img src="assets/img/icon.png" width="34" height="34" alt="">
+        <span>TidyFolder</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="header-actions">
+        <details class="lang-menu" data-lang-menu>
+<summary class="icon-button" aria-label="Change language" title="Change language">
+<svg class="lang-menu__globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><ellipse cx="12" cy="12" rx="4.2" ry="9"/></svg>
+<span class="visually-hidden">Change language</span>
+</summary>
+<div class="lang-menu__panel" role="group" aria-label="Language">
+<span class="lang-menu__option is-current" lang="en" aria-current="page">
+<svg class="lang-menu__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg>
+<span class="lang-menu__name">English</span>
+<span class="lang-menu__code" aria-hidden="true">EN</span>
+</span>
+<a class="lang-menu__option" href="bn/index.html" hreflang="bn" lang="bn">
+<span class="lang-menu__check" aria-hidden="true"></span>
+<span class="lang-menu__name">বাংলা</span>
+<span class="lang-menu__code" aria-hidden="true">BN</span>
+</a>
+</div>
+</details>
+        <button class="icon-button" type="button" data-theme-toggle hidden aria-pressed="false">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.7" fill="currentColor" fill-opacity=".14"/><path d="M12 2.6v2M12 19.4v2M2.6 12h2M19.4 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.4 14.1A8.5 8.5 0 1 1 9.9 3.6 6.7 6.7 0 0 0 20.4 14.1Z" fill="currentColor" fill-opacity=".14"/></svg>
+          <span class="visually-hidden">Toggle dark mode</span>
+        </button>
+        <details class="nav-drawer" data-nav-drawer>
+          <summary>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <span class="visually-hidden">Menu</span>
+          </summary>
+          <nav class="nav-drawer__panel" aria-label="Mobile navigation">
+<a href="#how"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m10 8 5 4-5 4z"/></svg><span>How it works</span></a>
+<a href="#features"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg><span>Features</span></a>
+<a href="#screenshots"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg><span>Screenshots</span></a>
+<a href="#faq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 4 2c-.8.6-1.6 1.1-1.6 2.3"/><path d="M12 17h.01"/></svg><span>FAQ</span></a>
+<div class="nav-drawer__tools">
+<details class="lang-menu" data-lang-menu>
+<summary class="icon-button" aria-label="Change language" title="Change language">
+<svg class="lang-menu__globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><ellipse cx="12" cy="12" rx="4.2" ry="9"/></svg>
+<span class="visually-hidden">Change language</span>
+</summary>
+<div class="lang-menu__panel" role="group" aria-label="Language">
+<span class="lang-menu__option is-current" lang="en" aria-current="page">
+<svg class="lang-menu__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg>
+<span class="lang-menu__name">English</span>
+<span class="lang-menu__code" aria-hidden="true">EN</span>
+</span>
+<a class="lang-menu__option" href="bn/index.html" hreflang="bn" lang="bn">
+<span class="lang-menu__check" aria-hidden="true"></span>
+<span class="lang-menu__name">বাংলা</span>
+<span class="lang-menu__code" aria-hidden="true">BN</span>
+</a>
+</div>
+</details>
+<button class="icon-button" type="button" data-theme-toggle hidden aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.7" fill="currentColor" fill-opacity=".14"/><path d="M12 2.6v2M12 19.4v2M2.6 12h2M19.4 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.4 14.1A8.5 8.5 0 1 1 9.9 3.6 6.7 6.7 0 0 0 20.4 14.1Z" fill="currentColor" fill-opacity=".14"/></svg><span class="visually-hidden">Toggle dark mode</span></button>
+</div>
+<a class="btn" href="download/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg> Download for Windows</a>
+</nav>
+        </details>
+        <a class="btn header-cta" href="download/index.html">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <p class="pill pill--accent"><span class="dot" aria-hidden="true"></span> Free &amp; open source</p>
+          <h1>A calmer home for <em>every file.</em></h1>
+          <p class="lede">TidyFolder sorts a folder into clear categories – and shows you every move before it happens. No account. No cloud. No surprises.</p>
+          <div class="btn-row">
+            <a class="btn btn--lg" href="download/index.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+              Download for Windows
+            </a>
+            <a class="btn btn--lg btn--ghost" href="#how">
+              See how it works
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+          </div>
+          <p class="hero__note">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg> Preview first</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg> 100% offline</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg> One-click undo</span>
+          </p>
+        </div>
+        <div class="hero__visual">
+          <div class="float-chip float-chip--top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg> Nothing moved yet</div>
+          <figure class="shot">
+            <img src="assets/screenshots/organize-light.webp" width="1600" height="873" alt="TidyFolder Organize page: a scanned Downloads folder with 10 files, categories, sizes, modified dates and destinations in a preview table." fetchpriority="high">
+            <figcaption class="shot__caption"><strong>Actual app window</strong><span>Organize preview · 1600 × 873</span></figcaption>
+          </figure>
+          <div class="float-chip float-chip--bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9h10a5 5 0 0 1 0 10h-4"/><path d="m8 5-4 4 4 4"/></svg> Undo is always ready</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-label="At a glance">
+      <div class="container">
+        <div class="proof">
+          <div class="proof__item"><span class="proof__value">Preview first</span><span class="proof__label">Every destination, before any move</span></div>
+          <div class="proof__item"><span class="proof__value">0 network calls</span><span class="proof__label">Organizing never leaves your PC</span></div>
+          <div class="proof__item"><span class="proof__value">One-click undo</span><span class="proof__label">Restore a whole run from History</span></div>
+          <div class="proof__item"><span class="proof__value">English + বাংলা</span><span class="proof__label">The whole interface, both languages</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="safety">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Safe by default</p>
+          <h2>Nothing moves until you say so.</h2>
+          <p>Most organizers ask you to trust a black box. TidyFolder shows its work: the plan, the destination, the files it will skip – and a way back if you change your mind.</p>
+        </div>
+        <div class="grid grid--3">
+          <article class="card">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg></span>
+            <h3>A plan you can read</h3>
+            <p>Scan a folder and see every file with its category and destination. Deselect what you do not want; nothing is touched while you decide.</p>
+          </article>
+          <article class="card">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v6c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <h3>A journal you can trust</h3>
+            <p>Each move is written to a local JSON-Lines journal before it happens. If the app or your PC stops mid-run, the next start can recover it.</p>
+          </article>
+          <article class="card">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9h10a5 5 0 0 1 0 10h-4"/><path d="m8 5-4 4 4 4"/></svg></span>
+            <h3>A way back</h3>
+            <p>Undo restores a run to where the files came from. Name clashes get a numbered or “restored” name – never an overwrite.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="how">
+      <div class="container steps">
+        <div>
+          <p class="eyebrow">How it works</p>
+          <h2>Three steps, no surprises.</h2>
+          <p class="lede">Set it up once, then tidy a folder whenever it starts to sprawl. The app stays out of the way in between.</p>
+          <ol class="step-list">
+            <li class="step">
+              <span class="step__num" aria-hidden="true">1</span>
+              <div><h3>Choose a folder</h3><p>Pick a layout, optionally include subfolders, and scan. TidyFolder reads names, types, sizes and dates – locally.</p></div>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">2</span>
+              <div><h3>Review the plan</h3><p>Check the destinations, skip files that are still changing, and switch a row to another category if you prefer.</p></div>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">3</span>
+              <div><h3>Tidy – then relax</h3><p>Confirm the run. Every move is journaled, and History gives you a one-click undo whenever you need it.</p></div>
+            </li>
+          </ol>
+        </div>
+        <figure class="shot">
+          <img src="assets/screenshots/duplicates.webp" width="1600" height="873" alt="TidyFolder Duplicate files page showing three groups of duplicate photos and invoices with the files to keep selected." loading="lazy">
+          <figcaption class="shot__caption"><strong>Duplicate finder</strong><span>Byte-identical files · keep newest</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Small app, thoughtful details</p>
+          <h2>Enough control without the busywork.</h2>
+          <p>Six ways to make a folder behave – all of them optional, none of them tied to an account.</p>
+        </div>
+        <div class="grid grid--3">
+          <article class="card card--soft">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
+            <h3>Layouts that fit</h3>
+            <p>Group by type, by date (<code>2026/07</code>), by type then date, or by extension. The choice is per run.</p>
+          </article>
+          <article class="card card--soft">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4.2l2 2.3h6.8A2.5 2.5 0 0 1 21 9.8v7.7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg></span>
+            <h3>Rules when you need them</h3>
+            <p>First match wins. Filter by extension, name pattern, size or age, and build destinations with <code>{year}</code>, <code>{month}</code>, <code>{ext}</code> and <code>{category}</code>.</p>
+          </article>
+          <article class="card card--soft">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg></span>
+            <h3>Watch folders</h3>
+            <p>Let a Downloads folder tidy itself after new files settle. A configurable delay and duplicate-run protection keep it calm.</p>
+          </article>
+          <article class="card card--soft">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></svg></span>
+            <h3>Find true duplicates</h3>
+            <p>Size, then a 64 KiB prefix, then full SHA-256. Copies go to the Recycle Bin or a folder you choose – never unlinked.</p>
+          </article>
+          <article class="card card--soft">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"/></svg></span>
+            <h3>English and বাংলা</h3>
+            <p>The whole interface is translated, not just a settings screen. Follow the system language or pin your choice.</p>
+          </article>
+          <article class="card card--soft">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v6c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <h3>Portable when you want</h3>
+            <p>Put <code>portable.flag</code> next to the executable and settings and journals stay in a folder beside it. Or use <code>%LOCALAPPDATA%</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-labelledby="dark-title">
+      <div class="container">
+        <div class="dark-band">
+          <div class="dark-band__inner">
+            <div>
+              <p class="eyebrow">Light or dark</p>
+              <h2 id="dark-title">A dark theme that respects your eyes.</h2>
+              <p>The same calm layout, tuned for late-night cleanup. Switch from Settings or use the theme button on this page – the app remembers.</p>
+              <div class="btn-row mt-3">
+                <a class="btn btn--ghost" href="assets/screenshots/organize-dark.png">View the dark screenshot<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+              </div>
+            </div>
+            <figure class="shot">
+              <img src="assets/screenshots/organize-dark.webp" width="1600" height="873" alt="TidyFolder in dark mode, showing the Organize preview table with navy-blue accents." loading="lazy">
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">The real app</p>
+          <h2>No mockups. This is what you get.</h2>
+          <p>Every image on this page was captured from the packaged Windows build, using a demonstration folder. The captions describe the state you are looking at.</p>
+        </div>
+        <div class="gallery">
+          <figure>
+            <div class="shot"><img src="assets/screenshots/organize-light.webp" width="1600" height="873" alt="Organize preview table with ten files and their categories, sizes, dates, destinations and ready status." loading="lazy"></div>
+            <figcaption><strong>Organize</strong>Preview every move, deselect a row, then tidy.</figcaption>
+          </figure>
+          <figure>
+            <div class="shot"><img src="assets/screenshots/watch.webp" width="1600" height="873" alt="Watch folders page listing Downloads, Desktop and Videos with layout, enabled state and subfolder options." loading="lazy"></div>
+            <figcaption><strong>Watch folders</strong>Let new downloads settle, then tidy them.</figcaption>
+          </figure>
+          <figure>
+            <div class="shot"><img src="assets/screenshots/history.webp" width="1600" height="873" alt="History page with three completed runs and a details panel showing moved, skipped and failed counts." loading="lazy"></div>
+            <figcaption><strong>History</strong>Every run is listed and can be undone.</figcaption>
+          </figure>
+          <figure>
+            <div class="shot"><img src="assets/screenshots/settings.webp" width="1600" height="873" alt="Settings page with language, theme, default layout and folder options." loading="lazy"></div>
+            <figcaption><strong>Settings</strong>Language, theme and defaults, saved automatically.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="download">
+      <div class="container">
+        <div class="download-band">
+          <div>
+            <p class="eyebrow">Ready when you are</p>
+            <h2>Tidy a folder in about a minute.</h2>
+            <p>Download the Windows build, unpack the ZIP, and run <code>TidyFolder.exe</code>. No installer, no account and no background service.</p>
+            <div class="download-meta">
+              <span class="pill">v1.0.0</span>
+              <span class="pill">Windows 10 / 11</span>
+              <span class="pill">64-bit</span>
+              <span class="pill">~120 MB unpacked</span>
+              <span class="pill">Unsigned build</span>
+            </div>
+          </div>
+          <div class="download-actions">
+            <a class="btn btn--lg" href="download/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg> Download TidyFolder</a>
+            <a class="btn btn--ghost" href="download/index.html#verify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v6c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg> Verify SHA-256</a>
+            <p class="note">The build is not code-signed yet. Windows SmartScreen may show “Unknown publisher” – check the hash before running.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="faq">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <p class="eyebrow eyebrow--bookend">Questions, answered</p>
+          <h2>The honest small print.</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Is TidyFolder really offline?</summary>
+<div class="faq__body">
+<p>Yes. The app makes no network requests, has no account system and collects no telemetry. Organizing, duplicate hashing and undo all run on your machine. This website is static, too.</p>
+</div>
+          </details>
+          <details>
+            <summary>Does it ever delete my files?</summary>
+<div class="faq__body">
+<p>No file is permanently deleted. Organize only moves files. Duplicate cleanup sends copies to the Recycle Bin or to a folder you choose. An empty folder is removed only when TidyFolder created it and it is empty.</p>
+</div>
+          </details>
+          <details>
+            <summary>What happens if the app crashes mid-run?</summary>
+<div class="faq__body">
+<p>Intentions are written to an append-only journal before each move. On the next start, TidyFolder can recover the interrupted run; History also lists completed and interrupted runs so you can undo.</p>
+</div>
+          </details>
+          <details>
+            <summary>Is the Windows build signed?</summary>
+<div class="faq__body">
+<p>Not yet. The 1.0.0 build is unsigned, so SmartScreen may warn about an unknown publisher. Publish the SHA-256 of the ZIP and of <code>TidyFolder.exe</code>, and compare them before you run anything. Do not bypass a warning if the hash does not match.</p>
+</div>
+          </details>
+          <details>
+            <summary>Which systems are supported?</summary>
+<div class="faq__body">
+<p>The packaged build targets Windows 10 and Windows 11, 64-bit. The Python source runs on Python 3.11+ and is designed to be cross-platform, but the tested desktop target is Windows.</p>
+</div>
+          </details>
+          <details>
+            <summary>Can I use it from the command line?</summary>
+<div class="faq__body">
+<p>Yes. <code>tidyfolder organize &lt;folder&gt; --dry-run</code>, <code>--json</code>, <code>history</code> and <code>undo --last</code> are available in the Python installation. Exit codes are documented in the repository README.</p>
+</div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html"><img src="assets/img/icon.png" width="34" height="34" alt=""><span>TidyFolder</span></a>
+          <p>A preview-first file organizer for Windows. Free and open source, with no cloud attached.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Product</h2>
+          <ul>
+            <li><a href="#how">How it works</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#screenshots">Screenshots</a></li>
+            <li><a href="download/index.html">Download</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Project</h2>
+          <ul>
+            <li><a href="https://github.com/TajkirHossen-14/TidyFolder" rel="noopener">Source code</a></li>
+            <li><a href="https://github.com/TajkirHossen-14/TidyFolder/blob/main/docs/BUILD.md" rel="noopener">Build guide</a></li>
+            <li><a href="https://github.com/TajkirHossen-14/TidyFolder/blob/main/docs/DECISIONS.md" rel="noopener">Design decisions</a></li>
+            <li><a href="https://github.com/TajkirHossen-14/TidyFolder/blob/main/LICENSE" rel="noopener">License</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Languages</h2>
+          <ul>
+            <li><a href="index.html" hreflang="en">English</a></li>
+            <li><a href="bn/index.html" hreflang="bn" lang="bn">বাংলা</a></li>
+            <li><a href="download/index.html#verify">Verify a download</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> TidyFolder · Open source</p>
+        <p>No cookies. No analytics. No third-party requests.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
