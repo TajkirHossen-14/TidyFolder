@@ -8,6 +8,7 @@ from pathlib import Path
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import (
+    QAbstractItemView,
     QCheckBox,
     QComboBox,
     QFileDialog,
@@ -21,7 +22,6 @@ from PySide6.QtWidgets import (
     QPushButton,
     QSizePolicy,
     QSpinBox,
-    QStackedWidget,
     QTableView,
     QVBoxLayout,
     QWidget,
@@ -31,6 +31,7 @@ from tidyfolder.core.models import ItemStatus, Plan, RunResult
 from tidyfolder.core.planner import apply_row_destination, mode_choices, select_all
 from tidyfolder.core.safety import SafetyLevel, check_folder
 from tidyfolder.core.settings import Settings, save_settings
+from tidyfolder.ui.components import FadeStackedWidget, NoticeCard
 from tidyfolder.ui.formatting import human_size, mode_label, update_mode_combo
 from tidyfolder.ui.i18n import tr
 from tidyfolder.ui.icons import empty_folder_icon
@@ -73,17 +74,17 @@ class OrganizePage(QWidget):
         self.subtitle_label = QLabel()
         self.subtitle_label.setObjectName("PageSubtitle")
         self.subtitle_label.setWordWrap(True)
-        self.subtitle_label.setFixedWidth(600)
-        self.subtitle_label.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Preferred)
+        self.subtitle_label.setMaximumWidth(600)
+        self.subtitle_label.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Preferred)
         header_text.addWidget(self.title_label)
         header_text.addWidget(self.subtitle_label)
         header.addLayout(header_text)
         header.addStretch(1)
-        self.badge_label = self._badge()
-        self.badge_label.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
-        self.badge_label.setMinimumWidth(self.badge_label.sizeHint().width())
-        self.badge_label.setWordWrap(False)
-        header.addWidget(self.badge_label, 0, Qt.AlignmentFlag.AlignTop)
+        self.preview_help_button = self._preview_help_button()
+        self.preview_help_button.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
+        header.addWidget(self.preview_help_button, 0, Qt.AlignmentFlag.AlignTop)
+        # Retained as an alias for callers that only need the badge text.
+        self.badge_label = self.preview_help_button
         outer.addLayout(header)
 
         card = QFrame()
@@ -144,26 +145,16 @@ class OrganizePage(QWidget):
         card_layout.addLayout(options_row)
         outer.addWidget(card)
 
-        self.banner = QFrame()
-        self.banner.setObjectName("Card")
-        banner_layout = QHBoxLayout(self.banner)
-        banner_layout.setContentsMargins(14, 10, 14, 10)
-        self.banner_text = QLabel()
-        self.banner_text.setWordWrap(True)
-        self.banner_undo = QPushButton()
-        self.banner_undo.setProperty("role", "primary")
-        self.banner_undo.clicked.connect(self.undo_last_run)
-        self.banner_close = QPushButton("×")
-        self.banner_close.setProperty("role", "ghost")
-        self.banner_close.setFixedWidth(32)
-        self.banner_close.clicked.connect(lambda: self.banner.hide())
-        banner_layout.addWidget(self.banner_text, 1)
-        banner_layout.addWidget(self.banner_undo)
-        banner_layout.addWidget(self.banner_close)
-        self.banner.hide()
+        self.banner = NoticeCard()
+        self.banner_text = self.banner.body_label
+        self.banner_undo = self.banner.action_button
+        self.banner_close = self.banner.close_button
+        self.banner.action_clicked.connect(self.undo_last_run)
         outer.addWidget(self.banner)
 
-        summary_row = QHBoxLayout()
+        self.summary_bar = QWidget()
+        summary_row = QHBoxLayout(self.summary_bar)
+        summary_row.setContentsMargins(0, 0, 0, 0)
         summary_row.setSpacing(10)
         self.summary_label = QLabel()
         self.summary_label.setObjectName("SectionTitle")
@@ -184,7 +175,7 @@ class OrganizePage(QWidget):
         summary_row.addStretch(0)
         summary_row.addWidget(self.select_all_button)
         summary_row.addWidget(self.deselect_button)
-        outer.addLayout(summary_row)
+        outer.addWidget(self.summary_bar)
 
         self.model = PlanTableModel()
         self.model.selection_changed.connect(self._update_summary)
@@ -192,6 +183,10 @@ class OrganizePage(QWidget):
         self.table.setModel(self.model)
         self.table.setAlternatingRowColors(True)
         self.table.setShowGrid(False)
+        self.table.setWordWrap(False)
+        self.table.setTextElideMode(Qt.TextElideMode.ElideRight)
+        self.table.setVerticalScrollMode(QAbstractItemView.ScrollMode.ScrollPerPixel)
+        self.table.setHorizontalScrollMode(QAbstractItemView.ScrollMode.ScrollPerPixel)
         self.table.setSelectionBehavior(QTableView.SelectionBehavior.SelectRows)
         self.table.setSelectionMode(QTableView.SelectionMode.ExtendedSelection)
         self.table.verticalHeader().setVisible(False)
@@ -215,23 +210,30 @@ class OrganizePage(QWidget):
         self.empty = QWidget()
         empty_layout = QVBoxLayout(self.empty)
         empty_layout.setContentsMargins(24, 24, 24, 24)
+        empty_layout.setSpacing(2)
         empty_layout.addStretch(1)
         self.empty_icon = QLabel()
         self.empty_icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.empty_icon.setContentsMargins(0, 0, 0, 8)
         empty_layout.addWidget(self.empty_icon)
         self.empty_title = QLabel()
-        self.empty_title.setObjectName("PageTitle")
+        self.empty_title.setObjectName("EmptyTitle")
         self.empty_title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.empty_body = QLabel()
         self.empty_body.setObjectName("Muted")
         self.empty_body.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.empty_body.setWordWrap(True)
+        self.empty_body.setTextFormat(Qt.TextFormat.PlainText)
+        self.empty_body.setFixedWidth(560)
         empty_layout.addWidget(self.empty_title)
-        empty_layout.addWidget(self.empty_body)
+        body_row = QHBoxLayout()
+        body_row.addStretch(1)
+        body_row.addWidget(self.empty_body)
+        body_row.addStretch(1)
+        empty_layout.addLayout(body_row)
         empty_layout.addStretch(2)
 
-        self.stack = QStackedWidget()
+        self.stack = FadeStackedWidget()
         self.stack.addWidget(self.empty)
         self.stack.addWidget(self.table)
         outer.addWidget(self.stack, 1)
@@ -249,17 +251,30 @@ class OrganizePage(QWidget):
         footer.addWidget(self.run_button)
         outer.addLayout(footer)
 
-    @staticmethod
-    def _badge() -> QLabel:
-        badge = QLabel()
-        badge.setObjectName("Badge")
-        badge.setText(tr("organize.badge"))
-        return badge
+    def _preview_help_button(self) -> QPushButton:
+        button = QPushButton()
+        button.setObjectName("Badge")
+        button.setCursor(Qt.CursorShape.PointingHandCursor)
+        button.clicked.connect(self.show_preview_help)
+        button.setText(tr("organize.badge"))
+        # Reserve room for the themed pill padding and letter spacing so the
+        # label never clips when the stylesheet is applied after construction.
+        button.setMinimumWidth(button.fontMetrics().horizontalAdvance(button.text()) + 44)
+        return button
+
+    def show_preview_help(self) -> None:
+        """Explain what the preview-first badge means."""
+        QMessageBox.information(
+            self,
+            tr("organize.preview_help_title"),
+            tr("organize.preview_help"),
+        )
 
     def apply_colors(self, colors: object) -> None:
         muted = getattr(colors, "muted", "#64748B")
         accent = getattr(colors, "accent", "#1E3A8A")
         self.empty_icon.setPixmap(empty_folder_icon(muted, accent))
+        self.banner.apply_colors(colors)
 
     def _depth_enabled(self) -> None:
         self.depth_spin.setEnabled(self.include_check.isChecked())
@@ -270,6 +285,9 @@ class OrganizePage(QWidget):
         self.title_label.setText(tr("organize.title"))
         self.subtitle_label.setText(tr("organize.subtitle"))
         self.badge_label.setText(tr("organize.badge"))
+        self.badge_label.setToolTip(tr("organize.preview_help_tooltip"))
+        self.badge_label.setAccessibleName(tr("organize.badge"))
+        self.badge_label.setAccessibleDescription(tr("organize.preview_help_tooltip"))
         update_mode_combo(self.mode_combo)
         self.folder_label.setText(tr("organize.folder_label"))
         folder_edit = self.folder_combo.lineEdit()
@@ -287,6 +305,8 @@ class OrganizePage(QWidget):
         self.empty_body.setText(tr("organize.empty_body"))
         self.note_label.setText(tr("organize.checked_note"))
         self.banner_undo.setText(tr("organize.undo_now"))
+        self.banner_close.setToolTip(tr("common.close"))
+        self.banner_close.setAccessibleName(tr("common.close"))
         self._update_run_label()
         self._update_summary()
         if self.model.rowCount():
@@ -360,6 +380,7 @@ class OrganizePage(QWidget):
         self.banner.hide()
         self.plan = None
         self.model.set_plan(None)
+        self.empty_title.setText(tr("organize.empty_title"))
         self.stack.setCurrentWidget(self.empty)
         self._remember_folder(root)
         self._set_busy("scanning")
@@ -397,13 +418,23 @@ class OrganizePage(QWidget):
         self._set_busy("")
         self._error(tr("organize.blocked_title"), tr("organize.scan_failed", message=message))
 
+    def resizeEvent(self, event) -> None:  # noqa: N802 - Qt hook
+        super().resizeEvent(event)
+        # At the smallest supported window the table loses its least useful column
+        # instead of squeezing Destination down to an unreadable sliver.
+        hidden = self.width() < 980
+        if self.table.isColumnHidden(4) != hidden:
+            self.table.setColumnHidden(4, hidden)
+
     def _update_summary(self) -> None:
         if self.plan is None:
             self.summary_label.setText(tr("organize.empty_title"))
             self.skipped_label.hide()
             self.run_button.setEnabled(False)
+            self.summary_bar.setVisible(bool(self._busy_kind))
             self._update_run_label()
             return
+        self.summary_bar.show()
         stats = self.plan.stats()
         self.summary_label.setText(
             tr(
@@ -532,9 +563,12 @@ class OrganizePage(QWidget):
         self._execute_thread = None
         self._set_busy("")
         self.last_journal = Path(journal)
-        self.banner_text.setText(tr("organize.run_done_body", moved=result.moved, skipped=result.skipped, failed=result.failed))
-        self.banner_undo.setVisible(result.moved > 0)
-        self.banner.show()
+        self.banner.show_notice(
+            "success",
+            tr("organize.run_done_title"),
+            tr("organize.run_done_body", moved=result.moved, skipped=result.skipped, failed=result.failed),
+            tr("organize.undo_now") if result.moved > 0 else "",
+        )
         self.model.layoutChanged.emit()
         self._update_summary()
         self.activity.emit(tr("status.ready"))
@@ -562,10 +596,13 @@ class OrganizePage(QWidget):
         self.plan = None
         self.model.set_plan(None)
         self.stack.setCurrentWidget(self.empty)
-        self.banner_text.setText(tr("organize.undo_done", restored=result.restored))
-        self.banner_undo.hide()
-        self.banner.show()
-        self.summary_label.setText(tr("organize.empty_title"))
+        self.empty_title.setText(tr("organize.empty_title"))
+        self.banner.show_notice(
+            "info",
+            tr("organize.undo_done_title"),
+            tr("organize.undo_done", restored=result.restored),
+        )
+        self._update_summary()
         self.last_journal = None
         self.history_changed.emit()
 
@@ -597,6 +634,7 @@ class OrganizePage(QWidget):
         self.cancel_button.setVisible(busy)
         self.cancel_button.setEnabled(busy)
         if busy:
+            self.summary_bar.show()
             if kind == "scanning":
                 self.progress.setRange(0, 0)
                 self.summary_label.setText(tr("organize.scanning"))
@@ -619,6 +657,7 @@ class OrganizePage(QWidget):
         box = QMessageBox(self)
         box.setIcon(QMessageBox.Icon.Question)
         box.setWindowTitle(title)
+        box.setTextFormat(Qt.TextFormat.PlainText)
         box.setText(body)
         accept = box.addButton(accept_text, QMessageBox.ButtonRole.AcceptRole)
         box.addButton(tr("common.cancel"), QMessageBox.ButtonRole.RejectRole)
