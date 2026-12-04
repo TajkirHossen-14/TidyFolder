@@ -13,6 +13,7 @@ from PySide6.QtWidgets import (
     QDialogButtonBox,
     QFileDialog,
     QFormLayout,
+    QFrame,
     QHBoxLayout,
     QHeaderView,
     QLabel,
@@ -32,6 +33,7 @@ from tidyfolder.core.planner import mode_choices
 from tidyfolder.core.settings import Settings, save_settings
 from tidyfolder.ui.formatting import mode_label
 from tidyfolder.ui.i18n import tr
+from tidyfolder.ui.icons import empty_folder_icon
 
 
 class WatchDialog(QDialog):
@@ -137,17 +139,26 @@ class WatchPage(QWidget):
         self.subtitle_label = QLabel()
         self.subtitle_label.setObjectName("PageSubtitle")
         self.subtitle_label.setWordWrap(True)
-        self.subtitle_label.setFixedWidth(520)
-        self.subtitle_label.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Preferred)
+        self.subtitle_label.setMaximumWidth(520)
+        self.subtitle_label.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Preferred)
         text.addWidget(self.title_label)
         text.addWidget(self.subtitle_label)
         header.addLayout(text)
         header.addStretch(1)
+        self.add_button = QPushButton()
+        self.add_button.setProperty("role", "primary")
+        self.add_button.setMinimumHeight(38)
+        self.add_button.clicked.connect(self.add_folder)
+        header.addWidget(self.add_button, 0, Qt.AlignmentFlag.AlignTop)
         outer.addLayout(header)
         self.table = QTableWidget(0, 4)
         self.table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
         self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        self.table.setWordWrap(False)
+        self.table.setTextElideMode(Qt.TextElideMode.ElideRight)
+        self.table.setVerticalScrollMode(QAbstractItemView.ScrollMode.ScrollPerPixel)
+        self.table.setHorizontalScrollMode(QAbstractItemView.ScrollMode.ScrollPerPixel)
         self.table.verticalHeader().setVisible(False)
         self.table.verticalHeader().setDefaultSectionSize(34)
         self.table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
@@ -159,14 +170,36 @@ class WatchPage(QWidget):
         self.table.setColumnWidth(3, 110)
         self.table.doubleClicked.connect(lambda _index: self.edit_folder())
         outer.addWidget(self.table, 1)
+
+        self.empty_state = QFrame()
+        self.empty_state.setObjectName("Card")
+        empty_layout = QVBoxLayout(self.empty_state)
+        empty_layout.setContentsMargins(24, 24, 24, 24)
+        empty_layout.setSpacing(2)
+        empty_layout.addStretch(1)
+        self.empty_icon = QLabel()
+        self.empty_icon.setFixedSize(88, 88)
+        self.empty_icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        empty_layout.addWidget(self.empty_icon, 0, Qt.AlignmentFlag.AlignHCenter)
         self.empty_label = QLabel()
-        self.empty_label.setObjectName("Muted")
+        self.empty_label.setObjectName("EmptyTitle")
         self.empty_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        outer.addWidget(self.empty_label)
+        empty_layout.addWidget(self.empty_label)
+        self.empty_hint = QLabel()
+        self.empty_hint.setObjectName("Muted")
+        self.empty_hint.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.empty_hint.setWordWrap(True)
+        self.empty_hint.setTextFormat(Qt.TextFormat.PlainText)
+        self.empty_hint.setFixedWidth(520)
+        hint_row = QHBoxLayout()
+        hint_row.addStretch(1)
+        hint_row.addWidget(self.empty_hint)
+        hint_row.addStretch(1)
+        empty_layout.addLayout(hint_row)
+        empty_layout.addStretch(2)
+        outer.addWidget(self.empty_state, 1)
+
         buttons = QHBoxLayout()
-        self.add_button = QPushButton()
-        self.add_button.setProperty("role", "primary")
-        self.add_button.clicked.connect(self.add_folder)
         self.edit_button = QPushButton()
         self.edit_button.clicked.connect(self.edit_folder)
         self.remove_button = QPushButton()
@@ -179,10 +212,9 @@ class WatchPage(QWidget):
         self.settle_spin.setValue(int(self.settings.watch_settle_seconds))
         self.settle_spin.valueChanged.connect(self._settle_changed)
         buttons.setSpacing(8)
-        for button in (self.add_button, self.edit_button, self.remove_button):
+        for button in (self.edit_button, self.remove_button):
             button.setMinimumHeight(38)
         self.settle_label.setWordWrap(False)
-        buttons.addWidget(self.add_button)
         buttons.addWidget(self.edit_button)
         buttons.addWidget(self.remove_button)
         buttons.addWidget(self.settle_label)
@@ -201,6 +233,7 @@ class WatchPage(QWidget):
             tr("settings.watch_recursive"),
         ])
         self.empty_label.setText(tr("settings.watch_empty"))
+        self.empty_hint.setText(tr("settings.watch_empty_hint"))
         self.add_button.setText(tr("settings.watch_add"))
         self.edit_button.setText(tr("common.edit"))
         self.remove_button.setText(tr("settings.watch_remove"))
@@ -221,9 +254,16 @@ class WatchPage(QWidget):
             recursive = QTableWidgetItem(tr("common.yes") if folder.recursive else tr("common.no"))
             recursive.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
             self.table.setItem(row, 3, recursive)
+        self.empty_state.setVisible(not folders)
         self.empty_label.setVisible(not folders)
+        self.empty_hint.setVisible(not folders)
         self.table.setVisible(bool(folders))
         self._selection_changed()
+
+    def apply_colors(self, colors: object) -> None:
+        muted = getattr(colors, "muted", "#667085")
+        accent = getattr(colors, "accent", "#1E3A8A")
+        self.empty_icon.setPixmap(empty_folder_icon(muted, accent))
 
     def _selected_index(self) -> int:
         rows = self.table.selectionModel().selectedRows() if self.table.selectionModel() else []
