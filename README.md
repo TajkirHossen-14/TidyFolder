@@ -12,9 +12,9 @@
   <a href="https://tajkirhossen-14.github.io/TidyFolder/"><img alt="Website" src="https://img.shields.io/badge/website-live-1e3a8a?style=flat-square"></a>
   <a href="https://github.com/TajkirHossen-14/TidyFolder/releases/latest"><img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-1e3a8a?style=flat-square"></a>
   <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=flat-square&logo=windows&logoColor=white">
-  <img alt="Python 3.11 or newer" src="https://img.shields.io/badge/Python-3.11%2B-1e3a8a?style=flat-square&logo=python&logoColor=white">
+  <img alt="Python 3.11 or newer" src="https://img.shields.io/badge/Python-3.11%2B-376f9f?style=flat-square&logo=python&logoColor=white">
   <img alt="100 percent offline" src="https://img.shields.io/badge/offline-100%25-047857?style=flat-square">
-  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-1e3a8a?style=flat-square"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-a40000?style=flat-square"></a>
 </p>
 
 <p align="center">
@@ -101,13 +101,49 @@ System folders, drive roots, the user-profile root, the app folder and TidyFolde
 
 ## 🖼️ Screenshots
 
-| Organize | Watch Folders |
-| :---: | :---: |
-| [<img src="website/assets/screenshots/organize-light.webp" alt="Organize page with a preview table of files and destinations." width="100%">](website/assets/screenshots/organize-light.webp) | [<img src="website/assets/screenshots/watch.webp" alt="Watch folders page with folder cards and delay settings." width="100%">](website/assets/screenshots/watch.webp) |
-| *Every file and destination before the move.* | *Automatic tidying after downloads settle.* |
-| **History** | **Duplicates** |
-| [<img src="website/assets/screenshots/history.webp" alt="History page listing completed and interrupted organizer runs." width="100%">](website/assets/screenshots/history.webp) | [<img src="website/assets/screenshots/duplicates.webp" alt="Duplicate finder showing identical files grouped by size and hash." width="100%">](website/assets/screenshots/duplicates.webp) |
-| *Every run, ready to undo.* | *Byte-identical copies, found locally.* |
+<h3 align="center">Organize</h3>
+
+<table align="center" width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+  <tr>
+    <td width="50%" align="center" valign="top"><a href="website/assets/screenshots/organize-light.webp"><img src="website/assets/screenshots/organize-light.webp" alt="Organize page with a preview table of files and destinations." width="100%"></a></td>
+    <td width="50%" align="center" valign="top"><a href="website/assets/screenshots/organize-dark.webp"><img src="website/assets/screenshots/organize-dark.webp" alt="Organize page in dark mode with a preview table of files and destinations." width="100%"></a></td>
+  </tr>
+</table>
+
+<p align="center"><em>Every file and destination before the move.</em></p>
+
+<h3 align="center">Watch Folders</h3>
+
+<table align="center" width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+  <tr>
+    <td width="50%" align="center" valign="top"><a href="website/assets/screenshots/watch.webp"><img src="website/assets/screenshots/watch.webp" alt="Watch folders page with folder cards and delay settings." width="100%"></a></td>
+    <td width="50%" align="center" valign="top"><a href="website/assets/screenshots/watch-dark.webp"><img src="website/assets/screenshots/watch-dark.webp" alt="Watch folders page in dark mode with folder cards and delay settings." width="100%"></a></td>
+  </tr>
+</table>
+
+<p align="center"><em>Automatic tidying after downloads settle.</em></p>
+
+<h3 align="center">History</h3>
+
+<table align="center" width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+  <tr>
+    <td width="50%" align="center" valign="top"><a href="website/assets/screenshots/history.webp"><img src="website/assets/screenshots/history.webp" alt="History page listing completed and interrupted organizer runs." width="100%"></a></td>
+    <td width="50%" align="center" valign="top"><a href="website/assets/screenshots/history-dark.webp"><img src="website/assets/screenshots/history-dark.webp" alt="History page in dark mode listing completed and interrupted organizer runs." width="100%"></a></td>
+  </tr>
+</table>
+
+<p align="center"><em>Every run, ready to undo.</em></p>
+
+<h3 align="center">Duplicates</h3>
+
+<table align="center" width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+  <tr>
+    <td width="50%" align="center" valign="top"><a href="website/assets/screenshots/duplicates.webp"><img src="website/assets/screenshots/duplicates.webp" alt="Duplicate finder showing identical files grouped by size and hash." width="100%"></a></td>
+    <td width="50%" align="center" valign="top"><a href="website/assets/screenshots/duplicates-dark.webp"><img src="website/assets/screenshots/duplicates-dark.webp" alt="Duplicate finder in dark mode showing identical files grouped by size and hash." width="100%"></a></td>
+  </tr>
+</table>
+
+<p align="center"><em>Byte-identical copies, found locally.</em></p>
 
 All screenshots are captured from the real application – no mockups or stock photos.
 
