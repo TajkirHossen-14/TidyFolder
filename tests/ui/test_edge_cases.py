@@ -186,6 +186,12 @@ def test_no_button_or_label_text_is_clipped(qtbot, tmp_path: Path) -> None:
 
 
 
+def test_multi_line_copy_uses_real_line_breaks() -> None:
+    for key in ("organize.empty_body", "organize.confirm_body", "settings.about_text"):
+        assert "\n" in EN[key]
+        assert "\\n" not in EN[key], f"{key} would show a literal backslash-n"
+
+
 def test_english_strings_are_used() -> None:
     assert tr("nav.history") == EN["nav.history"]
     assert tr("nav.history").isascii()
