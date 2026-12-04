@@ -17,7 +17,6 @@ from PySide6.QtWidgets import (
     QMenu,
     QMessageBox,
     QPushButton,
-    QStackedWidget,
     QSystemTrayIcon,
     QVBoxLayout,
     QWidget,
@@ -28,6 +27,7 @@ from tidyfolder.constants import APP_NAME
 from tidyfolder.core.journal import recover_interrupted
 from tidyfolder.core.settings import Settings, save_settings
 from tidyfolder.services import autostart
+from tidyfolder.ui.components import FadeStackedWidget
 from tidyfolder.ui.i18n import tr
 from tidyfolder.ui.icons import nav_icon
 from tidyfolder.ui.pages.duplicates_page import DuplicatesPage
@@ -73,7 +73,7 @@ class MainWindow(QMainWindow):
         layout.setSpacing(0)
         layout.addWidget(self._build_sidebar())
 
-        self.stack = QStackedWidget()
+        self.stack = FadeStackedWidget()
         self.organize_page = OrganizePage(self.settings, self.data_dir, self.settings_path)
         self.watch_page = WatchPage(self.settings, self.settings_path)
         self.duplicates_page = DuplicatesPage(self.settings, self.data_dir, self.settings_path)
@@ -302,6 +302,9 @@ class MainWindow(QMainWindow):
             self._nav_colors = DARK if resolved == "dark" else LIGHT
             self._update_nav_icons()
             self.organize_page.apply_colors(self._nav_colors)
+            self.watch_page.apply_colors(self._nav_colors)
+            self.history_page.apply_colors(self._nav_colors)
+        self.duplicates_page.apply_colors(self._nav_colors)
 
     def _update_nav_icons(self) -> None:
         colors = getattr(self, "_nav_colors", LIGHT)
