@@ -4,8 +4,9 @@
 
 <h1 align="center">TidyFolder</h1>
 
-<p align="center"><strong>A calmer home for every file.</strong><br>
-Preview-first file organizing for Windows. Nothing moves until you say so.</p>
+<h3 align="center">A calmer home for every file.</h3>
+
+<p align="center">Preview-first file organizing for Windows. Nothing moves until you say so.</p>
 
 <p align="center">
   <a href="https://tajkirhossen-14.github.io/TidyFolder/"><img alt="Website" src="https://img.shields.io/badge/website-live-1e3a8a?style=flat-square"></a>
