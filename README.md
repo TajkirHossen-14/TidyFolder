@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="#install">Download</a> ·
+  <a href="https://github.com/TajkirHossen-14/TidyFolder/releases/latest">Download</a> ·
   <a href="https://tidyfolder-plum.vercel.app">Website</a> ·
   <a href="#command-line">Command Line</a> ·
   <a href="https://github.com/TajkirHossen-14/TidyFolder/issues">Issues</a>
@@ -161,7 +161,7 @@ All screenshots are captured from the real application – no mockups or stock p
 Current release: **1.0.0**, Windows 10/11 64-bit, about 120 MB on disk.
 
 > [!WARNING]
-> The 1.0.0 Windows build is **unsigned**. SmartScreen may show “Unknown publisher”. Compare the published SHA-256 values on the [download page](https://tajkirhossen-14.github.io/TidyFolder/download/) before running. A hash is a checksum, not a signature – do not bypass a warning if the hash does not match.
+> The 1.0.0 Windows build is **unsigned**. SmartScreen may show “Unknown publisher”. Compare the published SHA-256 values on the [download page](https://tidyfolder-plum.vercel.app/download) before running. A hash is a checksum, not a signature – do not bypass a warning if the hash does not match.
 
 ### From Source
 
