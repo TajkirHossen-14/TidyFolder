@@ -37,6 +37,7 @@ from tidyfolder.core.safety import SafetyLevel, check_folder
 from tidyfolder.core.settings import Settings, save_settings
 from tidyfolder.ui.formatting import human_size
 from tidyfolder.ui.i18n import tr
+from tidyfolder.ui.icons import empty_duplicates_icon
 from tidyfolder.ui.workers import DuplicateActionThread, DuplicateThread
 
 PATH_ROLE = Qt.ItemDataRole.UserRole
@@ -73,8 +74,8 @@ class DuplicatesPage(QWidget):
         self.subtitle_label = QLabel()
         self.subtitle_label.setObjectName("PageSubtitle")
         self.subtitle_label.setWordWrap(True)
-        self.subtitle_label.setFixedWidth(500)
-        self.subtitle_label.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Preferred)
+        self.subtitle_label.setMaximumWidth(500)
+        self.subtitle_label.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Preferred)
         header_text.addWidget(self.title_label)
         header_text.addWidget(self.subtitle_label)
         header.addLayout(header_text)
@@ -137,7 +138,9 @@ class DuplicatesPage(QWidget):
         self.feedback.hide()
         outer.addWidget(self.feedback)
 
-        summary_row = QHBoxLayout()
+        self.summary_bar = QWidget()
+        summary_row = QHBoxLayout(self.summary_bar)
+        summary_row.setContentsMargins(0, 0, 0, 0)
         self.summary_label = QLabel()
         self.summary_label.setObjectName("SectionTitle")
         self.progress = QProgressBar()
@@ -146,19 +149,45 @@ class DuplicatesPage(QWidget):
         self.progress.hide()
         summary_row.addWidget(self.summary_label)
         summary_row.addWidget(self.progress, 1)
-        outer.addLayout(summary_row)
+        outer.addWidget(self.summary_bar)
 
+        self.empty_state = QFrame()
+        self.empty_state.setObjectName("Card")
+        empty_layout = QVBoxLayout(self.empty_state)
+        empty_layout.setContentsMargins(24, 24, 24, 24)
+        empty_layout.setSpacing(2)
+        empty_layout.addStretch(1)
+        self.empty_icon = QLabel()
+        self.empty_icon.setFixedSize(88, 88)
+        self.empty_icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        empty_layout.addWidget(self.empty_icon, 0, Qt.AlignmentFlag.AlignHCenter)
         self.empty_label = QLabel()
-        self.empty_label.setObjectName("Muted")
+        self.empty_label.setObjectName("EmptyTitle")
         self.empty_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.empty_label.setWordWrap(True)
-        outer.addWidget(self.empty_label)
+        empty_layout.addWidget(self.empty_label)
+        self.empty_hint = QLabel()
+        self.empty_hint.setObjectName("Muted")
+        self.empty_hint.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.empty_hint.setWordWrap(True)
+        self.empty_hint.setTextFormat(Qt.TextFormat.PlainText)
+        self.empty_hint.setFixedWidth(540)
+        hint_row = QHBoxLayout()
+        hint_row.addStretch(1)
+        hint_row.addWidget(self.empty_hint)
+        hint_row.addStretch(1)
+        empty_layout.addLayout(hint_row)
+        empty_layout.addStretch(2)
+        outer.addWidget(self.empty_state, 1)
 
         self.tree = QTreeWidget()
         self.tree.setColumnCount(4)
         self.tree.setSelectionMode(QAbstractItemView.SelectionMode.NoSelection)
         self.tree.setAlternatingRowColors(True)
         self.tree.setUniformRowHeights(True)
+        self.tree.setTextElideMode(Qt.TextElideMode.ElideRight)
+        self.tree.setVerticalScrollMode(QAbstractItemView.ScrollMode.ScrollPerPixel)
+        self.tree.setHorizontalScrollMode(QAbstractItemView.ScrollMode.ScrollPerPixel)
         self.tree.header().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
         self.tree.header().setSectionResizeMode(1, QHeaderView.ResizeMode.Fixed)
         self.tree.header().setSectionResizeMode(2, QHeaderView.ResizeMode.Fixed)
@@ -170,7 +199,9 @@ class DuplicatesPage(QWidget):
         self.tree.hide()
         outer.addWidget(self.tree, 1)
 
-        footer = QVBoxLayout()
+        self.footer = QWidget()
+        footer = QVBoxLayout(self.footer)
+        footer.setContentsMargins(0, 0, 0, 0)
         footer.setSpacing(10)
         self.note_label = QLabel()
         self.note_label.setObjectName("Hint")
@@ -195,7 +226,14 @@ class DuplicatesPage(QWidget):
         actions.addWidget(self.move_button)
         actions.addWidget(self.recycle_button)
         footer.addLayout(actions)
-        outer.addLayout(footer)
+        outer.addWidget(self.footer)
+        self.summary_bar.hide()
+        self.footer.hide()
+
+    def apply_colors(self, colors: object) -> None:
+        muted = getattr(colors, "muted", "#667085")
+        accent = getattr(colors, "accent", "#1E3A8A")
+        self.empty_icon.setPixmap(empty_duplicates_icon(muted, accent))
 
     def retranslate(self) -> None:
         self.title_label.setText(tr("duplicates.title"))
@@ -213,7 +251,11 @@ class DuplicatesPage(QWidget):
         self.keep_hint.setText(tr("duplicates.keep_hint"))
         self.cancel_button.setText(tr("common.cancel"))
         self.empty_label.setText(tr("duplicates.empty"))
-        self.note_label.setText(tr("duplicates.keep_hint"))
+        self.empty_hint.setText(tr("duplicates.empty_hint"))
+        if self.result is None:
+            self.empty_label.setText(tr("duplicates.idle_title"))
+            self.empty_hint.setText(tr("duplicates.idle_hint"))
+        self.note_label.setText(tr("duplicates.action_hint"))
         self.recycle_button.setText(tr("duplicates.recycle"))
         self.move_button.setText(tr("duplicates.move"))
         self.select_button.setText(tr("duplicates.select_copies"))
@@ -262,6 +304,10 @@ class DuplicatesPage(QWidget):
         self._feedback = ""
         self.feedback.hide()
         self.summary_label.setText(tr("duplicates.scanning"))
+        self.summary_bar.show()
+        self.empty_state.hide()
+        self.tree.hide()
+        self.footer.hide()
         self.progress.setRange(0, 0)
         self.progress.show()
         self.scan_button.setEnabled(False)
@@ -281,6 +327,7 @@ class DuplicatesPage(QWidget):
     def _scan_progress(self, done: int, total: int) -> None:
         self.progress.setRange(0, max(1, total))
         self.progress.setValue(done)
+        self.summary_bar.show()
         self.summary_label.setText(tr("duplicates.hashing", done=done, total=total))
 
     def _scan_done(self, result: DuplicateScanResult) -> None:
@@ -294,10 +341,16 @@ class DuplicatesPage(QWidget):
 
     def _scan_failed(self, message: str) -> None:
         self._scan_thread = None
+        self.result = None
         self.progress.hide()
         self.scan_button.setEnabled(True)
         self.cancel_button.hide()
-        self.summary_label.setText("")
+        self.summary_bar.hide()
+        self.footer.hide()
+        self.tree.hide()
+        self.empty_state.show()
+        self.empty_label.setText(tr("duplicates.idle_title"))
+        self.empty_hint.setText(tr("duplicates.idle_hint"))
         QMessageBox.critical(self, tr("organize.blocked_title"), message)
 
     def _keep_for(self, group: DuplicateGroup) -> Path:
@@ -315,13 +368,17 @@ class DuplicatesPage(QWidget):
         if result is None or not result.groups:
             self.tree.blockSignals(False)
             self.tree.hide()
-            self.empty_label.setVisible(result is not None)
+            self.empty_state.show()
+            self.empty_label.setText(tr("duplicates.empty"))
+            self.empty_hint.setText(tr("duplicates.empty_hint"))
             self.recycle_button.setEnabled(False)
             self.move_button.setEnabled(False)
             self._update_summary()
             return
+        self.empty_state.hide()
         self.tree.show()
-        self.empty_label.hide()
+        self.summary_bar.show()
+        self.footer.show()
         for group in result.groups:
             keep = self._keep_for(group)
             top = QTreeWidgetItem(self.tree)
@@ -394,9 +451,15 @@ class DuplicatesPage(QWidget):
 
     def _update_summary(self) -> None:
         result = self.result
-        if result is None:
-            self.summary_label.setText(tr("duplicates.folder"))
+        if result is None or not result.groups:
+            self.summary_bar.hide()
+            self.footer.hide()
+            self.recycle_button.setEnabled(False)
+            self.move_button.setEnabled(False)
+            self.select_button.setEnabled(False)
             return
+        self.summary_bar.show()
+        self.footer.show()
         duplicate_count = sum(len(group.files) - 1 for group in result.groups)
         self.summary_label.setText(
             tr(
