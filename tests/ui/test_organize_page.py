@@ -42,6 +42,29 @@ def test_scan_builds_a_preview_without_touching_files(qtbot, tmp_path: Path, mak
     assert (root / "report.pdf").exists(), "preview must not move anything"
 
 
+def test_preview_first_badge_explains_the_preview_flow(qtbot, tmp_path: Path, monkeypatch) -> None:
+    shown: list[tuple] = []
+    monkeypatch.setattr(
+        QMessageBox,
+        "information",
+        staticmethod(lambda *args: shown.append(args) or QMessageBox.StandardButton.Ok),
+    )
+    settings, settings_path = make_settings_folder(tmp_path)
+    page = _page(qtbot, tmp_path, settings, settings_path)
+    assert page.preview_help_button is page.badge_label
+    assert page.badge_label.text() == "PREVIEW FIRST"
+
+    page.preview_help_button.click()
+
+    assert len(shown) == 1
+    _, title, body = shown[0]
+    assert title == "Preview first"
+    assert "Scan folder" in body
+    assert "Organize N files" in body
+    assert chr(92) + "n" not in body
+    assert chr(10) in body
+
+
 def test_organize_and_undo_round_trip(qtbot, tmp_path: Path, make_file) -> None:
     root = tmp_path / "messy"
     root.mkdir()
