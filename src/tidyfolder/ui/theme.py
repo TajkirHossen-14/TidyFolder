@@ -29,6 +29,7 @@ class Colors:
     warning: str
     warning_soft: str
     success: str
+    success_soft: str
     selection: str
     shadow: str
 
@@ -52,6 +53,7 @@ LIGHT = Colors(
     warning="#B54708",
     warning_soft="#FFFAEB",
     success="#047857",
+    success_soft="#ECFDF5",
     selection="#EDF3FF",
     shadow="rgba(15, 23, 42, 30)",
 )
@@ -75,6 +77,7 @@ DARK = Colors(
     warning="#FCD34D",
     warning_soft="#3B2F14",
     success="#6EE7B7",
+    success_soft="#0D2F25",
     selection="#1A2A52",
     shadow="rgba(0, 0, 0, 110)",
 )
@@ -115,15 +118,28 @@ def _stylesheet(c: Colors) -> str:
     QLabel#Faint {{
         color: {c.faint};
     }}
-    QLabel#Badge {{
+    QLabel#Badge, QPushButton#Badge {{
         background: {c.accent_soft};
         color: {c.accent_text};
         border: 1px solid {c.accent};
         border-radius: 12px;
-        padding: 5px 12px;
+        padding: 5px 14px;
         font-size: 8pt;
         letter-spacing: 0.6px;
         font-weight: 700;
+    }}
+    QPushButton#Badge:hover {{
+        background: {c.accent};
+        color: {c.on_accent};
+    }}
+    QPushButton#Badge:pressed {{
+        background: {c.accent_hover};
+        border-color: {c.accent_hover};
+        color: {c.on_accent};
+    }}
+    QPushButton#Badge:focus {{
+        border: 1px solid {c.accent};
+        padding: 5px 14px;
     }}
     QLabel#WarningBanner {{
         background: {c.warning_soft};
@@ -138,6 +154,68 @@ def _stylesheet(c: Colors) -> str:
         border: 1px solid {c.danger};
         border-radius: 8px;
         padding: 9px 12px;
+    }}
+    QLabel#EmptyTitle {{
+        font-size: 16pt;
+        font-weight: 650;
+        color: {c.text};
+    }}
+    QFrame#NoticeCard {{
+        background: {c.accent_soft};
+        border: 1px solid {c.accent};
+        border-radius: 12px;
+    }}
+    QFrame#NoticeCard[tone="success"] {{
+        background: {c.success_soft};
+        border-color: {c.success};
+    }}
+    QFrame#NoticeCard[tone="warning"] {{
+        background: {c.warning_soft};
+        border-color: {c.warning};
+    }}
+    QFrame#NoticeCard[tone="danger"] {{
+        background: {c.danger_soft};
+        border-color: {c.danger};
+    }}
+    QLabel#NoticeTitle {{
+        font-size: 10.5pt;
+        font-weight: 650;
+        color: {c.text};
+    }}
+    QLabel#NoticeBody {{
+        color: {c.muted};
+    }}
+    QPushButton[role="notice"] {{
+        background: transparent;
+        color: {c.accent_text};
+        border: 1px solid {c.accent};
+        border-radius: 8px;
+        padding: 6px 12px;
+        min-height: 18px;
+        font-weight: 600;
+    }}
+    QPushButton[role="notice"]:hover {{
+        background: {c.surface};
+        border-color: {c.accent};
+    }}
+    QPushButton#NoticeClose {{
+        background: transparent;
+        color: {c.muted};
+        border: none;
+        border-radius: 14px;
+        padding: 0;
+        min-width: 28px;
+        max-width: 28px;
+        min-height: 28px;
+        max-height: 28px;
+        font-size: 13pt;
+    }}
+    QPushButton#NoticeClose:hover {{
+        background: {c.raised};
+        color: {c.text};
+    }}
+    QPushButton#NoticeClose:pressed {{
+        background: {c.border};
     }}
     QFrame#Card, QWidget#Card {{
         background: {c.surface};
