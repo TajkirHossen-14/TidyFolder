@@ -631,6 +631,10 @@ to { opacity: 0; transform: translateY(-7px) scale(0.98); }
   .float-chip svg { width: 14px; height: 14px; }
   .float-chip--top { top: -12px; right: 10px; }
   .float-chip--bottom { bottom: 48px; left: 10px; }
+  .hero__visual .shot {
+    width: calc(100% + 1.25rem);
+    margin-inline: -0.625rem;
+  }
   .hero .btn-row .btn { flex: 1 1 100%; }
 }
 
