@@ -5,9 +5,11 @@ Run from the repository root with the project venv (double the backslashes in cm
     .\.venv\Scripts\python scripts\make_screenshots.py
 
 The script builds a throw-away demo folder tree in a temp directory, drives the
-real UI (scan -> preview, watch folders, duplicates, history) and saves
-1600x1000 PNGs plus compressed WebP copies under ``website/assets/screenshots``.
-Every pixel comes from the shipped widgets; nothing is mocked up.
+real UI (scan -> preview, watch folders, duplicates, history) and saves the
+1600x1000 assets the website and README reference under
+``website/assets/screenshots``: PNG for the social preview and full-size link,
+WebP for the light and dark galleries. Every pixel comes from the shipped
+widgets; nothing is mocked up.
 """
 
 from __future__ import annotations
@@ -25,6 +27,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "windows")
 os.environ.setdefault("TIDYFOLDER_HOME", str(ROOT / "build-shots" / "home"))
 
 from PySide6.QtCore import Qt  # noqa: E402
+from PySide6.QtTest import QTest  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
 from tidyfolder.core.duplicates import DuplicateGroup, DuplicateScanResult  # noqa: E402
@@ -160,18 +163,25 @@ def seed_folders(data_dir: Path) -> Path:
     return root
 
 
-def grab(window: MainWindow, name: str) -> None:
+def grab(window: MainWindow, name: str, *, png: bool = True, webp: bool = True) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    # Let page fades and deferred layout settle before the frame is captured.
+    QTest.qWait(240)
     QApplication.processEvents()
     pixmap = window.grab()
     if pixmap.width() != WIDTH:
         pixmap = pixmap.scaledToWidth(WIDTH, Qt.TransformationMode.SmoothTransformation)
-    png = OUT / f"{name}.png"
-    pixmap.save(str(png), "PNG")
-    webp = OUT / f"{name}.webp"
-    if not pixmap.save(str(webp), "WEBP", 82):
-        print(f"warning: could not write {webp.name}", file=sys.stderr)
-    print(f"wrote {png.relative_to(ROOT)} and {webp.relative_to(ROOT)}")
+    written: list[str] = []
+    if png:
+        path = OUT / f"{name}.png"
+        pixmap.save(str(path), "PNG")
+        written.append(str(path.relative_to(ROOT)))
+    if webp:
+        path = OUT / f"{name}.webp"
+        if not pixmap.save(str(path), "WEBP", 82):
+            print(f"warning: could not write {path.name}", file=sys.stderr)
+        written.append(str(path.relative_to(ROOT)))
+    print("wrote " + " and ".join(written))
 
 
 def build_window(app: QApplication, data_dir: Path, theme: str) -> MainWindow:
@@ -202,29 +212,28 @@ def shoot(app: QApplication, data_dir: Path, theme: str) -> None:
     root = seed_folders(data_dir)
     window = build_window(app, data_dir, theme)
     organize = window.organize_page
-    grab(window, f"empty-{theme}")
     organize.folder_combo.setEditText(str(root))
     organize._scan_done(build_plan(root))
     app.processEvents()
     grab(window, f"organize-{theme}")
+    window._switch_page(1)
+    app.processEvents()
+    grab(window, f"watch{'-dark' if theme == 'dark' else ''}", png=False)
     if theme == "light":
-        window._switch_page(1)
-        app.processEvents()
-        grab(window, "watch")
         window._switch_page(4)
         app.processEvents()
-        grab(window, "settings")
-        window._switch_page(2)
-        window.duplicates_page.folder_combo.setEditText(str(root))
-        window.duplicates_page._scan_done(demo_duplicates(data_dir))
-        app.processEvents()
-        grab(window, "duplicates")
-        seed_journal(data_dir)
-        window._switch_page(3)
-        window.history_page.refresh()
-        window.history_page.table.selectRow(0)
-        app.processEvents()
-        grab(window, "history")
+        grab(window, "settings", png=False)
+    window._switch_page(2)
+    window.duplicates_page.folder_combo.setEditText(str(root))
+    window.duplicates_page._scan_done(demo_duplicates(data_dir))
+    app.processEvents()
+    grab(window, f"duplicates{'-dark' if theme == 'dark' else ''}", png=False)
+    seed_journal(data_dir)
+    window._switch_page(3)
+    window.history_page.refresh()
+    window.history_page.table.selectRow(0)
+    app.processEvents()
+    grab(window, f"history{'-dark' if theme == 'dark' else ''}", png=False)
     window.close()
     window.shutdown()
 
