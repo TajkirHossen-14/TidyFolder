@@ -25,8 +25,10 @@ from PySide6.QtWidgets import (
 
 from tidyfolder.core.journal import RunSummary, iter_summaries, prune_journals
 from tidyfolder.core.settings import Settings
+from tidyfolder.ui.components import NoticeCard
 from tidyfolder.ui.formatting import format_datetime
 from tidyfolder.ui.i18n import tr, translate_status
+from tidyfolder.ui.icons import empty_clock_icon
 from tidyfolder.ui.models import HistoryTableModel
 from tidyfolder.ui.workers import UndoThread
 
@@ -54,12 +56,11 @@ class HistoryPage(QWidget):
         self.subtitle_label = QLabel()
         self.subtitle_label.setObjectName("PageSubtitle")
         self.subtitle_label.setWordWrap(True)
-        self.subtitle_label.setFixedWidth(540)
-        self.subtitle_label.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Preferred)
+        self.subtitle_label.setMaximumWidth(540)
+        self.subtitle_label.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Preferred)
         header_text.addWidget(self.title_label)
         header_text.addWidget(self.subtitle_label)
         header.addLayout(header_text)
-        header.addStretch(1)
         self.refresh_button = QPushButton()
         self.refresh_button.clicked.connect(self.refresh)
         self.open_button = QPushButton()
@@ -68,25 +69,45 @@ class HistoryPage(QWidget):
         self.undo_button.setProperty("role", "primary")
         self.undo_button.clicked.connect(self.undo_selected)
         self.undo_button.setEnabled(False)
-        self.action_row = QHBoxLayout()
-        self.action_row.addStretch(1)
-        self.action_row.addWidget(self.refresh_button)
-        self.action_row.addWidget(self.open_button)
-        self.action_row.addWidget(self.undo_button)
+        for button in (self.refresh_button, self.open_button, self.undo_button):
+            button.setMinimumHeight(38)
+        header.addStretch(1)
+        header.addWidget(self.refresh_button, 0, Qt.AlignmentFlag.AlignTop)
+        header.addWidget(self.open_button, 0, Qt.AlignmentFlag.AlignTop)
+        header.addWidget(self.undo_button, 0, Qt.AlignmentFlag.AlignTop)
         outer.addLayout(header)
-        outer.addLayout(self.action_row)
 
-        self.banner = QLabel()
-        self.banner.setObjectName("WarningBanner")
-        self.banner.setWordWrap(True)
-        self.banner.hide()
+        self.banner = NoticeCard()
         outer.addWidget(self.banner)
 
+        self.empty_state = QFrame()
+        self.empty_state.setObjectName("Card")
+        empty_layout = QVBoxLayout(self.empty_state)
+        empty_layout.setContentsMargins(24, 24, 24, 24)
+        empty_layout.setSpacing(2)
+        empty_layout.addStretch(1)
+        self.empty_icon = QLabel()
+        self.empty_icon.setFixedSize(88, 88)
+        self.empty_icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        empty_layout.addWidget(self.empty_icon, 0, Qt.AlignmentFlag.AlignHCenter)
         self.empty_label = QLabel()
-        self.empty_label.setObjectName("Muted")
+        self.empty_label.setObjectName("EmptyTitle")
         self.empty_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.empty_label.setWordWrap(True)
-        outer.addWidget(self.empty_label)
+        empty_layout.addWidget(self.empty_label)
+        self.empty_hint = QLabel()
+        self.empty_hint.setObjectName("Muted")
+        self.empty_hint.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.empty_hint.setWordWrap(True)
+        self.empty_hint.setTextFormat(Qt.TextFormat.PlainText)
+        self.empty_hint.setFixedWidth(520)
+        hint_row = QHBoxLayout()
+        hint_row.addStretch(1)
+        hint_row.addWidget(self.empty_hint)
+        hint_row.addStretch(1)
+        empty_layout.addLayout(hint_row)
+        empty_layout.addStretch(2)
+        outer.addWidget(self.empty_state, 1)
 
         splitter = QSplitter(Qt.Orientation.Vertical)
         self.model = HistoryTableModel()
@@ -96,6 +117,10 @@ class HistoryPage(QWidget):
         self.table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
         self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        self.table.setWordWrap(False)
+        self.table.setTextElideMode(Qt.TextElideMode.ElideRight)
+        self.table.setVerticalScrollMode(QAbstractItemView.ScrollMode.ScrollPerPixel)
+        self.table.setHorizontalScrollMode(QAbstractItemView.ScrollMode.ScrollPerPixel)
         self.table.verticalHeader().setVisible(False)
         self.table.verticalHeader().setDefaultSectionSize(34)
         self.table.horizontalHeader().setHighlightSections(False)
@@ -127,6 +152,8 @@ class HistoryPage(QWidget):
         self.splitter = splitter
         outer.addWidget(splitter, 1)
         self.empty_label.hide()
+        self.empty_hint.hide()
+        self.empty_state.hide()
         splitter.hide()
 
     def retranslate(self) -> None:
@@ -136,7 +163,10 @@ class HistoryPage(QWidget):
         self.open_button.setText(tr("history.open_root"))
         self.undo_button.setText(tr("history.undo_selected"))
         self.empty_label.setText(tr("history.empty"))
+        self.empty_hint.setText(tr("history.empty_hint"))
         self.details_title.setText(tr("history.details"))
+        self.banner.close_button.setToolTip(tr("common.close"))
+        self.banner.close_button.setAccessibleName(tr("common.close"))
         if self.model.rowCount():
             self.model.headerDataChanged.emit(Qt.Orientation.Horizontal, 0, self.model.columnCount() - 1)
         self._render_details()
@@ -144,9 +174,11 @@ class HistoryPage(QWidget):
     def refresh(self) -> None:
         summaries = iter_summaries(self.journal_dir)
         self.model.set_summaries(summaries)
-        self.table.show()
-        self.splitter.show()
-        self.empty_label.setVisible(not summaries)
+        has_runs = bool(summaries)
+        self.splitter.setVisible(has_runs)
+        self.empty_state.setVisible(not has_runs)
+        self.empty_label.setVisible(not has_runs)
+        self.empty_hint.setVisible(not has_runs)
         with contextlib.suppress(OSError):
             prune_journals(
                 self.journal_dir,
@@ -155,10 +187,19 @@ class HistoryPage(QWidget):
             )
         self._selection_changed()
 
+    def apply_colors(self, colors: object) -> None:
+        self.banner.apply_colors(colors)
+        muted = getattr(colors, "muted", "#667085")
+        accent = getattr(colors, "accent", "#1E3A8A")
+        self.empty_icon.setPixmap(empty_clock_icon(muted, accent))
+
     def set_recovered(self, count: int) -> None:
         if count:
-            self.banner.setText(tr("history.recovered"))
-            self.banner.show()
+            self.banner.show_notice(
+                "warning",
+                tr("history.recovered_title"),
+                tr("history.recovered"),
+            )
         else:
             self.banner.hide()
 
