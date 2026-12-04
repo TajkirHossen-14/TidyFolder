@@ -10,7 +10,7 @@ Preview-first file organizing for Windows. Nothing moves until you say so.</p>
 <p align="center">
   <a href="https://tajkirhossen-14.github.io/TidyFolder/"><img alt="Website" src="https://img.shields.io/badge/website-live-1e3a8a?style=flat-square"></a>
   <a href="https://github.com/TajkirHossen-14/TidyFolder/releases/latest"><img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-1e3a8a?style=flat-square"></a>
-  <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0f172a?style=flat-square&logo=windows&logoColor=white">
+  <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=flat-square&logo=windows&logoColor=white">
   <img alt="Python 3.11 or newer" src="https://img.shields.io/badge/Python-3.11%2B-1e3a8a?style=flat-square&logo=python&logoColor=white">
   <img alt="100 percent offline" src="https://img.shields.io/badge/offline-100%25-047857?style=flat-square">
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-1e3a8a?style=flat-square"></a>
