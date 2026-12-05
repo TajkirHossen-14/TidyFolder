@@ -210,6 +210,8 @@ Exit codes: `0` success, `1` partial success, `2` usage or safety refusal, `3` u
 
 `settings.json` holds preferences. `journals\` holds one JSON-Lines file per run. `logs\` holds rotating logs. Nothing leaves your machine.
 
+<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=1e3a8a&height=2&section=header"/>
+
 ## 🛠️ Development
 
 ```powershell
