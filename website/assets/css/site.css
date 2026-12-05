@@ -628,10 +628,19 @@ to { opacity: 0; transform: translateY(-7px) scale(0.98); }
   50% { transform: translate3d(0, -6px, 0); }
 }
 
+@keyframes hero-shot-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .float-chip { animation: chip-float 5.6s ease-in-out infinite; }
   .float-chip--top { animation-delay: -1.1s; }
   .float-chip--bottom { animation-delay: -3.4s; animation-duration: 6.4s; }
+  .hero__visual .shot {
+    animation: hero-shot-float 7.6s ease-in-out infinite;
+    animation-delay: -2.6s;
+  }
 }
 
 @media (min-width: 981px) {
