@@ -32,6 +32,12 @@ def parse_timestamp(value: str | None) -> datetime | None:
         return None
 
 
+def _undo_status(failed: int, cancelled: bool) -> str:
+    if cancelled:
+        return "cancelled"
+    return "failed" if failed else "undone"
+
+
 class JournalWriter:
     """Writes one run journal, flushing every record and fsyncing periodically."""
 
@@ -106,7 +112,7 @@ class JournalWriter:
         self._append(
             {
                 "type": "undo_end",
-                "status": "undone",
+                "status": _undo_status(failed, cancelled),
                 "restored": restored,
                 "skipped": skipped,
                 "failed": failed,
@@ -194,6 +200,10 @@ def summarize_journal(path: Path) -> RunSummary:
     ]
     run_id = str(start.get("run_id") or Path(path).stem)
     status = str(end.get("status", "interrupted")) if end else "interrupted"
+    # Older writers used "undone" even when the attempt failed or was cancelled.
+    undo_status = _undo_status(undo.get("failed", 0), undo.get("cancelled", False)) if undo else None
+    if undo_status in {"cancelled", "failed"}:
+        status = undo_status
     return RunSummary(
         run_id=run_id,
         path=Path(path),
@@ -206,7 +216,7 @@ def summarize_journal(path: Path) -> RunSummary:
         failed=int(end.get("failed", failed)) if end else failed,
         skipped=skipped,
         interrupted=end is None,
-        undone=undo is not None,
+        undone=undo_status == "undone",
         record_count=len(records),
         failures=failures,
     )
