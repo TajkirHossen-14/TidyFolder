@@ -157,6 +157,10 @@ class RunSummary:
     undone: bool
     record_count: int
     failures: list[dict[str, str]] = field(default_factory=list)
+    undo_status: str | None = None
+    undo_restored: int = 0
+    undo_skipped: int = 0
+    undo_failed: int = 0
 
     @property
     def status_label(self) -> str:
@@ -219,6 +223,10 @@ def summarize_journal(path: Path) -> RunSummary:
         undone=undo_status == "undone",
         record_count=len(records),
         failures=failures,
+        undo_status=undo_status,
+        undo_restored=int(undo.get("restored", 0)) if undo else 0,
+        undo_skipped=int(undo.get("skipped", 0)) if undo else 0,
+        undo_failed=int(undo.get("failed", 0)) if undo else 0,
     )
 
 
