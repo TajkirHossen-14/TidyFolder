@@ -59,4 +59,6 @@ def test_reason_translation_is_identity() -> None:
 
 def test_status_translation() -> None:
     assert i18n.translate_status("completed") == i18n.EN["history.status_completed"]
+    assert i18n.translate_status("undo_failed") == i18n.EN["history.status_undo_failed"]
+    assert i18n.translate_status("undo_cancelled") == i18n.EN["history.status_undo_cancelled"]
     assert i18n.translate_status("unknown") == i18n.EN["common.status"]

@@ -58,7 +58,11 @@ def test_retry_after_move_failure_leaves_restored_paths_alone(tmp_path: Path, ma
         patch.setattr(undo, "safe_move", lock_one)
         first = undo_run(path)
     assert (first.restored, first.failed) == (1, 1)
-    assert not summarize_journal(path).undone
+    failed_summary = summarize_journal(path)
+    assert not failed_summary.undone
+    assert failed_summary.undo_status == "failed"
+    assert (failed_summary.undo_restored, failed_summary.undo_skipped, failed_summary.undo_failed) == (1, 0, 1)
+    assert failed_summary.failed == 0
 
     replacement = make_file("PDFs/free.pdf", data=b"unrelated")
     retry = undo_last(path.parent)
@@ -75,7 +79,9 @@ def test_resume_cancelled_undo_counts_only_pending_moves(tmp_path: Path, make_fi
     cancel = threading.Event()
     first = undo_run(path, cancel_event=cancel, on_progress=lambda *_: cancel.set())
     assert first.cancelled and first.restored == 1
-    assert summarize_journal(path).status_label == "cancelled"
+    cancelled_summary = summarize_journal(path)
+    assert cancelled_summary.status_label == "cancelled"
+    assert cancelled_summary.undo_status == "cancelled"
     progress = []
     retry = undo_run(path, on_progress=lambda n, total: progress.append((n, total)))
     assert progress == [(1, 1)]

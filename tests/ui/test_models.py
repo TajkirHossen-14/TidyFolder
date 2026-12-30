@@ -135,9 +135,26 @@ def test_history_model_shows_status_source_and_tooltip(tmp_path: Path) -> None:
     assert model.data(model.index(1, 7)) == EN["history.source_watch"]
     assert "Access denied" in model.data(model.index(1, 0), Qt.ItemDataRole.ToolTipRole)
     assert model.data(model.index(2, 3)) == EN["history.status_undone"]
+    assert model.data(model.index(0, 3)) == EN["history.status_completed"]
     assert model.data(QModelIndex()) is None
     assert model.summary_at(9) is None
     assert model.summary_at(0) is not None and model.summary_at(0).run_id == "run-1"
+
+
+def test_history_model_labels_undo_results(tmp_path: Path) -> None:
+    model = HistoryTableModel()
+    model.set_summaries(
+        [
+            _summary(tmp_path, run_id="run-4", status="failed", undo_status="failed", failed=0, undo_failed=2),
+            _summary(tmp_path, run_id="run-5", status="cancelled", undo_status="cancelled"),
+            _summary(tmp_path, run_id="run-6", status="completed", undo_status="undone", undone=True),
+        ]
+    )
+    assert model.data(model.index(0, 3)) == EN["history.status_undo_failed"]
+    assert model.data(model.index(1, 3)) == EN["history.status_undo_cancelled"]
+    assert model.data(model.index(2, 3)) == EN["history.status_undone"]
+    # The Failed column still counts organize failures, not undo failures.
+    assert model.data(model.index(0, 6)) == "0"
 
 
 def test_formatting_helpers() -> None:
