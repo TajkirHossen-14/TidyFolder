@@ -128,7 +128,7 @@ class HistoryPage(QWidget):
         self.table.setColumnWidth(0, 135)
         self.table.setColumnWidth(1, 190)
         self.table.setColumnWidth(2, 100)
-        self.table.setColumnWidth(3, 95)
+        self.table.setColumnWidth(3, 120)
         for column in (4, 5, 6):
             self.table.setColumnWidth(column, 68)
         self.table.horizontalHeader().setSectionResizeMode(7, QHeaderView.ResizeMode.Stretch)
@@ -148,7 +148,7 @@ class HistoryPage(QWidget):
         details_layout.addWidget(self.details_title)
         details_layout.addWidget(self.details, 1)
         splitter.addWidget(details)
-        splitter.setSizes([420, 150])
+        splitter.setSizes([350, 230])
         self.splitter = splitter
         outer.addWidget(splitter, 1)
         self.empty_label.hide()
@@ -241,7 +241,7 @@ class HistoryPage(QWidget):
         if summary.failures:
             lines.append("")
             lines.extend(f"{failure.get('path', '')}\n  {failure.get('message', '')}" for failure in summary.failures)
-        elif not summary.interrupted:
+        elif not summary.interrupted and not summary.undo_failed:
             lines.append("")
             lines.append(tr("history.details_empty"))
         self.details.setPlainText("\n".join(lines))
