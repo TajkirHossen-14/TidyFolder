@@ -157,12 +157,15 @@ EN: dict[str, str] = {
     "history.undo_conflicts": "{count} files were restored with a (restored) suffix.",
     "history.undo_missing": "{count} files were no longer in their organized location.",
     "history.undo_modified": "{count} files changed since the run; they were still restored.",
+    "history.undo_counts": "Undo: {restored} restored, {skipped} skipped, {failed} failed",
     "history.select_run": "Select a run first.",
     "history.status_completed": "Completed",
     "history.status_failed": "Failed",
     "history.status_cancelled": "Cancelled",
     "history.status_interrupted": "Interrupted",
     "history.status_undone": "Undone",
+    "history.status_undo_failed": "Undo failed",
+    "history.status_undo_cancelled": "Undo cancelled",
     "history.recovered_title": "Last run recovered",
     "history.recovered": "TidyFolder recovered an interrupted run after the last shutdown.",
     "history.details_empty": "No failures or notes for this run.",
@@ -339,5 +342,7 @@ def translate_status(status: str) -> str:
         "cancelled": "history.status_cancelled",
         "interrupted": "history.status_interrupted",
         "undone": "history.status_undone",
+        "undo_failed": "history.status_undo_failed",
+        "undo_cancelled": "history.status_undo_cancelled",
     }
     return tr(mapping.get(status, "common.status"))

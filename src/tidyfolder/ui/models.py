@@ -35,6 +35,17 @@ def _status_color(status: str) -> QColor:
     )
 
 
+def _history_status_key(summary: RunSummary) -> str:
+    """Pick the status label key; undo outcomes read differently from organize ones."""
+    if summary.undone:
+        return "history.status_undone"
+    if summary.undo_status == "failed":
+        return "history.status_undo_failed"
+    if summary.undo_status == "cancelled":
+        return "history.status_undo_cancelled"
+    return f"history.status_{summary.status}"
+
+
 class PlanTableModel(QAbstractTableModel):
     selection_changed = Signal()
 
@@ -205,7 +216,7 @@ class HistoryTableModel(QAbstractTableModel):
             if column == 2:
                 return mode_label(summary.mode)
             if column == 3:
-                label_key = "history.status_undone" if summary.undone else f"history.status_{summary.status}"
+                label_key = _history_status_key(summary)
                 return tr(label_key) if label_key in _KNOWN_STATUS_KEYS else summary.status
             if column == 4:
                 return str(summary.moved)
@@ -239,4 +250,6 @@ _KNOWN_STATUS_KEYS = {
     "history.status_cancelled",
     "history.status_interrupted",
     "history.status_undone",
+    "history.status_undo_failed",
+    "history.status_undo_cancelled",
 }

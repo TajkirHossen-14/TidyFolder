@@ -220,12 +220,24 @@ class HistoryPage(QWidget):
         if summary is None:
             self.details.setPlainText("")
             return
+        status_key = "undone" if summary.undone else summary.status
+        if not summary.undone and summary.undo_status in {"failed", "cancelled"}:
+            status_key = f"undo_{summary.undo_status}"
         lines = [
             f"{tr('common.folder')}: {summary.root}",
             f"{tr('common.date')}: {format_datetime(summary.started_at)}",
-            f"{tr('common.status')}: {translate_status('undone' if summary.undone else summary.status)}",
+            f"{tr('common.status')}: {translate_status(status_key)}",
             f"{tr('history.col_moved')}: {summary.moved}    {tr('history.col_skipped')}: {summary.skipped}    {tr('history.col_failed')}: {summary.failed}",
         ]
+        if summary.undo_status:
+            lines.append(
+                tr(
+                    "history.undo_counts",
+                    restored=summary.undo_restored,
+                    skipped=summary.undo_skipped,
+                    failed=summary.undo_failed,
+                )
+            )
         if summary.failures:
             lines.append("")
             lines.extend(f"{failure.get('path', '')}\n  {failure.get('message', '')}" for failure in summary.failures)
