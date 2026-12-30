@@ -47,7 +47,12 @@ def undo_run(
         result.duration_s = time.monotonic() - started
         return result
     records = read_records(journal_path)
-    done_records = [rec for rec in records if rec.get("type") == "done"]
+    # An undo record starts at the organized path, even when a conflict
+    # required a different name at the original location. Never replay it.
+    restored = {Path(str(rec.get("src"))) for rec in records if rec.get("type") == "undo"}
+    done_records = [
+        rec for rec in records if rec.get("type") == "done" and Path(str(rec.get("dst"))) not in restored
+    ]
     mkdir_records = [Path(str(rec.get("path"))) for rec in records if rec.get("type") == "mkdir"]
     intents: dict[tuple[str, str], dict[str, object]] = {}
     for rec in records:
@@ -100,8 +105,8 @@ def undo_run(
                 result.removed_dirs.append(folder)
             except OSError:
                 continue
-    finally:
         writer.undo_end(result.restored, result.skipped, result.failed, result.cancelled)
+    finally:
         writer.close()
         result.duration_s = time.monotonic() - started
     return result

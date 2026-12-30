@@ -126,6 +126,8 @@ def test_undo_cancellation(tmp_path: Path, make_file) -> None:
     result = undo_run(journal.path, cancel_event=cancel)
     assert result.cancelled
     assert result.restored == 0
+    assert not summarize_journal(journal.path).undone
+    assert undo_run(journal.path).restored == 1
     assert summarize_journal(journal.path).undone
 
 
