@@ -20,7 +20,7 @@ The scanner reads Windows file attributes once. Storing `cloud_placeholder` in `
 
 ## 5. Append-only JSONL journal with intent/done pairs
 
-Each run owns one `.jsonl` file. A move is preceded by an `intent` record and followed by a `done` record. On startup, `recover_interrupted()` marks an intent whose source is gone and destination exists as done, so undo works after a crash. The journal is flushed after every record and fsynced periodically; a truncated last line is ignored by the tolerant reader. `skip` records are appended when a file changed after the preview so History shows why it was left alone. Undo ends with `undo_end`; a cancelled undo records `cancelled: true` instead of pretending the run was fully restored.
+Each run owns one `.jsonl` file. A move is preceded by an `intent` record and followed by a `done` record. On startup, `recover_interrupted()` marks an intent whose source is gone and destination exists as done, so undo works after a crash. The journal is flushed after every record and fsynced periodically; a truncated last line is ignored by the tolerant reader. `skip` records are appended when a file changed after the preview so History shows why it was left alone. Undo ends with `undo_end`; its `status` is `undone`, `failed` or `cancelled`, so a failed or cancelled attempt never pretends the run was fully restored.
 
 ## 6. No overwrite anywhere
 
@@ -68,7 +68,7 @@ Every user-facing string lives in a plain Python dictionary in `ui/i18n.py` and 
 
 ## 17. Undo is journal-driven and idempotent
 
-Undo replays only `done` records in reverse, never touches files TidyFolder did not move, refuses to overwrite a file that reappeared, and marks the journal with `undo_end`. A second undo is a no-op that reports `already_undone`. Created directories are removed with `os.rmdir` only if empty.
+Undo replays only `done` records in reverse, never touches files TidyFolder did not move, refuses to overwrite a file that reappeared, and marks the journal with `undo_end`. A `done` record whose organized path already has an `undo` record is skipped, so retrying after a failed or cancelled attempt never replays restored files. `undo_end` is written only when the attempt finishes, and its status is `undone`, `failed` or `cancelled`; a run counts as fully undone only when the status is `undone`. Failed, cancelled and interrupted attempts stay retryable from History and `undo --last`, while a truly finished undo is a no-op that reports `already_undone`. Older journals that marked every undo as `undone` are read with the same rule from their recorded `failed` and `cancelled` values. History keeps the organize counts (Moved, Skipped, Failed) separate from undo: the Status column reads `Undo failed` or `Undo cancelled`, and the Details panel lists the undo's restored, skipped and failed counts. Created directories are removed with `os.rmdir` only if empty.
 
 ## 18. Portable mode
 
